@@ -18,7 +18,7 @@ namespace GesApi.src.Data {
             return ticket;
         }
 
-        public async Task<bool> DeleteTicket(long id) {
+        public async Task<Boolean> DeleteTicketById(long id) {
             Ticket ticketDb = await _context.Tickets.FindAsync(id);
             if(ticketDb is null) throw new KeyNotFoundException("ESSE TICKET NÃO EXISTE");
             _context.Remove(ticketDb);
@@ -32,8 +32,8 @@ namespace GesApi.src.Data {
 
         public async Task<Ticket> ReadTicketById(long id) {
             return await _context.Tickets
-            .Where(t => t.Id == id)
-            .FirstOrDefaultAsync();
+                .Where(t => t.Id == id)
+                .FirstOrDefaultAsync();
         }
 
         public async Task<List<Ticket>> ReadTicketsByFilter(TicketFilters ticket) {

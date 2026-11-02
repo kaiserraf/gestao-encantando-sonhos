@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace gesApi.src.Controller {
     [ApiController]
-    [Route("controller")]
+    [Route("[controller]")]
     public class UserAuthController : ControllerBase {
 
         private readonly IUserAuthService _authService;

@@ -15,5 +15,12 @@ namespace gesApi.src.Data.ModelsEFCore {
 
         [ForeignKey(nameof(EmployeeId))]
         public Employee Employee { get; set; }
+
+        public Buyer(string name, string phone, long employeeId, long? leadBuyerId = null) {
+            Name = name;
+            Phone = phone;
+            EmployeeId = employeeId;
+            LeadBuyerId = leadBuyerId;
+        }
     }
 }

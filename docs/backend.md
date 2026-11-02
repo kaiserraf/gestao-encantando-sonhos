@@ -9,8 +9,8 @@ O backend é uma API REST construida com .NET, usando ASP.NET Core e Entity Fram
 ### 1.1. Stack e dependências
 | Dependência | Uso |
 |---|---|
-| Springboot | Servidor HTTP e roteamento |
-| Spring Data | Gerenciamento de Banco de Dados |
+| ASP.NET Core | Servidor HTTP e roteamento |
+| Entity Framework Core | Gerenciamento de Banco de Dados |
 | JWT | Emissão/Verificação de acess tokens JWT |
 | BCrypt.Net | Hash de Senhas |
 
@@ -162,7 +162,7 @@ Todos os dados são criados a partir de migrations geradas pelo EF Core, garanti
 | `GET` | 500 | `OperationCanceledException`, erro na operação com banco de dados |
 | `GET` | 500 | `DbUpdateException`, Não foi possivel salvar as alterações no banco |
 
-#### 3.2.1 Delete
+#### 3.2.1 Delete By Id
 | Metodo |  Status| Body|
 |---|---|---|
 | `DELETE` | 200 | Deleta comprador solicitado |
@@ -184,19 +184,19 @@ Todos os dados são criados a partir de migrations geradas pelo EF Core, garanti
 ### 5.2 Tickets
 | Metodo | Rota | Descrição |
 |---|---|---|
-| `POST` | `/NewTicket` | Gera um novo ingresso |
+| `POST` | `/Tickets` | Gera um novo ingresso |
 | `GET` | `/Tickets` | Pega todos os ingressos disponiveis |
 | `GET` | `/Tickets/{id:long}` | Pega um ingresso pelo seu Id  |
-| `GET` | `/TicketsFilter` | Pega um ou mais ingressos baseado em filtros |
-| `POST` | `/TicketCleared/{id:long}` | Da baixa em um ingresso pelo seu Id |
+| `GET` | `/Filter` | Pega um ou mais ingressos baseado em filtros |
+| `POST` | `/Tickets/{id:long}` | Da baixa em um ingresso pelo seu Id |
 | `DELETE` | `/Tickets/{id:long}` | Deleta um ingresso pelo seu Id |
 
 ### 5.3 Buyers
 | Metodo | Rota | Descrição |
 |---|---|---|
-| `POST` | `/NewBuyer` | Cadastra um novo comprador |
+| `POST` | `/Buyers` | Cadastra um novo comprador |
 | `GET` | `/Buyers` | Pega todos os compradores disponiveis |
 | `GET` | `/Buyers/{id:long}` | Pega um comprador pelo seu Id  |
-| `GET` | `/BuyersFilter` | Pega um ou mais compradores baseado em filtros |
-| `PATCH` | `/BuyersUpdate/{id:long}` | Atualiza as informações de um comprador pelo seu Id |
+| `GET` | `/Filter` | Pega um ou mais compradores baseado em filtros |
+| `PATCH` | `/Buyers/{id:long}` | Atualiza as informações de um comprador pelo seu Id |
 | `DELETE` | `/Buyers/{id:long}` | Deleta um comprador pelo seu Id |

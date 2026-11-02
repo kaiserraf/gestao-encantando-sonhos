@@ -9,6 +9,6 @@ namespace GesApi.src.Data.DataInterface {
         public Task<Ticket> ReadTicketById(long id);
         public Task<List<Ticket>> ReadTicketsByFilter(TicketFilters ticket);
         public Task<Boolean> ClearedTicketById(long id, bool cleared, DateTime clearedDate);
-        public Task<Boolean> DeleteTicket(long id);
+        public Task<Boolean> DeleteTicketById(long id);
     }
 }

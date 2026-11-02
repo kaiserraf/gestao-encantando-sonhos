@@ -29,7 +29,7 @@ namespace GesApi.src.Services {
         }
 
         public async Task<Boolean> DeleteTicket(long id) {
-            return await _ticketData.DeleteTicket(id);
+            return await _ticketData.DeleteTicketById(id);
         }
 
         public async Task<List<TicketRes>> ReadAllTickets() {

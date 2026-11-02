@@ -1,0 +1,92 @@
+using GesApi.src.DTOs.Buyer;
+using GesApi.src.DTOs.Employee;
+using GesApi.src.Services.ServicesInterface;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace GesApi.src.Controllers {
+
+    [ApiController]
+    [Route("[controller]")]
+    public class BuyersController : ControllerBase {
+        private readonly IBuyerService _buyerService;
+        public BuyersController(IBuyerService buyerService) {
+            _buyerService = buyerService;
+        }
+
+        [HttpPost("")]
+        public async Task<IActionResult> CreateNewBuyer([FromBody] BuyerReqRes ticket) {
+            try {
+                BuyerReqRes res = await _buyerService.CreateBuyer(ticket);
+                return Created("", res);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+        }
+
+        [HttpGet("")]
+        public async Task<IActionResult> ReadAllBuyers() {
+            try {
+                List<BuyerReqRes> res = await _buyerService.ReadAllBuyers();
+                return Ok(res);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+        }
+
+        [HttpGet("{id:long}")]
+        public async Task<IActionResult> ReadBuyerById([FromRoute] long id) {
+            try {
+                BuyerReqRes res = await _buyerService.ReadBuyerById(id);
+                return Ok(res);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+            catch (KeyNotFoundException knfe) {
+                return StatusCode(StatusCodes.Status404NotFound, knfe.Message);
+            }
+        }
+
+        [HttpGet("Filter")]
+        public async Task<IActionResult> ReadBuyersByFilter([FromQuery] BuyerFilter buyer) {
+            try {
+                List<BuyerReqRes> res = await _buyerService.ReadBuyersByFilter(buyer);
+                return Ok(res);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+        }
+
+        [HttpPost("{id:long}")]
+        public async Task<IActionResult> UpdateBuyerById([FromRoute] long id, [FromBody] BuyerFilter buyer) {
+            try {
+                BuyerReqRes res = await _buyerService.UpdateBuyerById(buyer, id);
+                return Ok(res);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+            catch (KeyNotFoundException knfe) {
+                return StatusCode(StatusCodes.Status404NotFound, knfe.Message);
+            }
+        }
+
+        [HttpDelete("{id:long}")]
+        public async Task<IActionResult> DeleteBuyerById([FromRoute] long id) {
+            try {
+                bool res = await _buyerService.DeleteBuyerById(id);
+                return Ok("DELETED");
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+            catch (KeyNotFoundException knfe) {
+                return StatusCode(StatusCodes.Status404NotFound, knfe.Message);
+            }
+        }
+    }
+}

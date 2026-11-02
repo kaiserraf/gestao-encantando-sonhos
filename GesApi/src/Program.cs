@@ -5,6 +5,10 @@ using gesApi.src.Services;
 using gesApi.src.Services.ServicesInterface;
 using gesApi.src.Utils;
 using gesApi.src.Utils.UtilsInterfaces;
+using GesApi.src.Data;
+using GesApi.src.Data.DataInterface;
+using GesApi.src.Services;
+using GesApi.src.Services.ServicesInterface;
 using GesApi.src.Utils;
 using GesApi.src.Utils.UtilsInterfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -19,9 +23,13 @@ builder.Services.AddDbContext<GesContext>(options =>
 
 // data
 builder.Services.AddScoped<IUserAuthData, UserAuthData>();
+builder.Services.AddScoped<ITicketsData, TicketData>();
+builder.Services.AddScoped<IBuyerData, BuyerData>();
 
 // service
 builder.Services.AddScoped<IUserAuthService, UserAuthService>();
+builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.AddScoped<IBuyerService, BuyerService>();
 
 // utils
 builder.Services.AddScoped<IAuthenticateUser, AuthenticateUser>();

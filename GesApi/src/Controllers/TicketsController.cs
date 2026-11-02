@@ -13,8 +13,8 @@ namespace GesApi.src.Controllers {
             _ticketService = ticketService;
         }
 
-        [HttpPost("NewTicket")]
-        public async Task<IActionResult> Register([FromBody] TicketReq ticket) {
+        [HttpPost("")]
+        public async Task<IActionResult> CreateNewTicket([FromBody] TicketReq ticket) {
             try {
                 TicketRes res = await _ticketService.CreateTicket(ticket);
                 return Created("", res);
@@ -24,7 +24,7 @@ namespace GesApi.src.Controllers {
             }
         }
 
-        [HttpGet("Tickets")]
+        [HttpGet("")]
         public async Task<IActionResult> ReadAllTickets() {
             try {
                 List<TicketRes> res = await _ticketService.ReadAllTickets();
@@ -35,7 +35,7 @@ namespace GesApi.src.Controllers {
             }
         }
 
-        [HttpGet("Tickets/{id:long}")]
+        [HttpGet("{id:long}")]
         public async Task<IActionResult> ReadTicketById([FromRoute] long id) {
             try {
                 TicketRes res = await _ticketService.ReadTicketById(id);
@@ -44,10 +44,13 @@ namespace GesApi.src.Controllers {
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
                 return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
             }
+            catch (KeyNotFoundException knfe) {
+                return StatusCode(StatusCodes.Status404NotFound, knfe.Message);
+            }
         }
 
-        [HttpGet("TicketsFilter")]
-        public async Task<IActionResult> GetByFilters([FromQuery] TicketFilters ticket) {
+        [HttpGet("Filter")]
+        public async Task<IActionResult> ReadTicketsByFilter([FromQuery] TicketFilters ticket) {
             try {
                 List<TicketRes> res = await _ticketService.ReadTicketsByFilter(ticket);
                 return Ok(res);
@@ -57,7 +60,7 @@ namespace GesApi.src.Controllers {
             }
         }
         
-        [HttpPost("TicketCleared/{id:long}")]
+        [HttpPost("{id:long}")]
         public async Task<IActionResult> ClearedTicketById([FromRoute] long id, [FromBody] bool cleared) {
             try {
                 Boolean res = await _ticketService.ClearedTicketById(id, cleared);
@@ -71,7 +74,7 @@ namespace GesApi.src.Controllers {
             }
         }
 
-        [HttpDelete("Tickets/{id:long}")]
+        [HttpDelete("{id:long}")]
         public async Task<IActionResult> DeleteTicket([FromRoute] long id) {
             try {
                 bool res = await _ticketService.DeleteTicket(id);

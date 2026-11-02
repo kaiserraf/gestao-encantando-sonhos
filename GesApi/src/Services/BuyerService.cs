@@ -1,0 +1,60 @@
+using System.Security.Cryptography.Xml;
+using gesApi.src.Data.ModelsEFCore;
+using GesApi.src.Data.DataInterface;
+using GesApi.src.DTOs.Buyer;
+using GesApi.src.DTOs.Employee;
+using GesApi.src.Services.ServicesInterface;
+
+namespace GesApi.src.Services {
+    public class BuyerService : IBuyerService {
+        private readonly IBuyerData _buyerData;
+        public BuyerService(IBuyerData buyerData) {
+            _buyerData = buyerData;
+        }
+
+        public async Task<BuyerReqRes> CreateBuyer(BuyerReqRes buyer) {
+            Buyer b = new Buyer(
+                name: buyer.Name,
+                phone: buyer.Phone,
+                employeeId: buyer.EmployeeId,
+                leadBuyerId: buyer.LeadBuyerId
+            ); 
+            Buyer data = await _buyerData.CreateBuyer(b);
+            return TransformToResponse(data);
+        }
+
+        public async Task<Boolean> DeleteBuyerById(long id) {
+            return await _buyerData.DeleteBuyerById(id);
+        }
+
+        public async Task<List<BuyerReqRes>> ReadAllBuyers() {
+            List<Buyer> data = await _buyerData.ReadAllBuyers();
+            return data.Select(TransformToResponse).ToList();
+        }
+
+        public async Task<BuyerReqRes> ReadBuyerById(long id) {
+            Buyer data = await _buyerData.ReadBuyerById(id);
+            return TransformToResponse(data);
+        }
+
+        public async Task<List<BuyerReqRes>> ReadBuyersByFilter(BuyerFilter buyer) {
+            List<Buyer> data = await _buyerData.ReadBuyersByFilter(buyer);
+            return data.Select(TransformToResponse).ToList();
+        }
+
+        public async Task<BuyerReqRes> UpdateBuyerById(BuyerFilter buyer, long id) {
+            Buyer data = await _buyerData.UpdateBuyerById(buyer, id);
+            return TransformToResponse(data);
+        }
+
+
+        public static BuyerReqRes TransformToResponse(Buyer buyer) {
+            return new BuyerReqRes(
+                name: buyer.Name,
+                phone: buyer.Phone,
+                employeeId: buyer.EmployeeId,
+                leadBuyerId: buyer.LeadBuyerId
+            );
+        }
+    }
+}

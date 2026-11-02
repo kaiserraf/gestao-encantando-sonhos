@@ -1,0 +1,61 @@
+using gesApi.src.Config;
+using gesApi.src.Data.ModelsEFCore;
+using GesApi.src.Data.DataInterface;
+using GesApi.src.DTOs.Buyer;
+using GesApi.src.DTOs.Employee;
+using Microsoft.EntityFrameworkCore;
+
+namespace GesApi.src.Data {
+    public class BuyerData : IBuyerData {
+        private readonly GesContext _context;
+        public BuyerData(GesContext context) {
+            _context = context;
+        }
+
+        public async Task<Buyer> CreateBuyer(Buyer buyer) {
+            await _context.Buyers.AddAsync(buyer);
+            await _context.SaveChangesAsync();
+            return buyer;
+        }
+
+        public async Task<bool> DeleteBuyerById(long id) {
+            Buyer buyer = await _context.Buyers.FindAsync(id);
+            if(buyer is null) throw new KeyNotFoundException();
+            _context.Remove(buyer);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<List<Buyer>> ReadAllBuyers() {
+            return await _context.Buyers.ToListAsync();
+        }
+
+        public async Task<List<Buyer>> ReadBuyersByFilter(BuyerFilter buyer) {
+            IQueryable<Buyer> query = _context.Buyers.AsNoTracking();
+
+            if(buyer.EmployeeId.HasValue) query = query.Where(b => b.EmployeeId == buyer.EmployeeId.Value);
+            if(buyer.Name is not null) query = query.Where(b => b.Name == buyer.Name);
+            if(buyer.LeadBuyerId.HasValue) query = query.Where(b => b.LeadBuyerId == buyer.LeadBuyerId.Value);
+            if(buyer.Phone is not null) query = query.Where(b => b.Phone == buyer.Phone);
+
+            return await query.ToListAsync();
+        }
+
+        public async Task<Buyer> ReadBuyerById(long id) {
+            return await _context.Buyers
+                .Where(b => b.Id == id)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<Buyer> UpdateBuyerById(BuyerFilter buyer, long id) {
+            Buyer dataBuyer = await _context.Buyers.FindAsync(id);
+            
+            if(buyer.Name is not null) dataBuyer.Name = buyer.Name;
+            if(buyer.EmployeeId.HasValue) dataBuyer.EmployeeId = buyer.EmployeeId.Value;
+            if(buyer.LeadBuyerId.HasValue) dataBuyer.LeadBuyerId = buyer.LeadBuyerId.Value;
+            if(buyer.Phone is not null) dataBuyer.Phone = buyer.Phone;
+
+            return dataBuyer;            
+        }
+    }
+}
