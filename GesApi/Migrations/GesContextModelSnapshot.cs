@@ -109,10 +109,7 @@ namespace GesApi.Migrations
             modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.ProfileTypes", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("FunctionName")
                         .HasColumnType("text");

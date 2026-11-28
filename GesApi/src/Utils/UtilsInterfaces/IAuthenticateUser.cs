@@ -1,10 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using GesApi.src.Data.ModelsEFCore;
 
 namespace GesApi.src.Utils.UtilsInterfaces {
     public interface IAuthenticateUser {
-        public Task<string> CreateAccessToken(long id, int profileTypeId, int addHours);
+        public Task<string> CreateAccessToken(long id, ProfileTypeEnum profileTypeId, int addHours);
     }
 }

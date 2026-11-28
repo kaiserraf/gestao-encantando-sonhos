@@ -1,0 +1,119 @@
+/* O <app-sidebar> é um elemento customizado (inline por padrão),
+   então precisamos transformá-lo em bloco e dar altura total */
+:host {
+  display: block;
+  height: 100vh;
+  width: 240px;
+  flex-shrink: 0; /* não deixa o flex do home encolher a sidebar */
+}
+
+/* Container principal da sidebar */
+.side-bar {
+  display: flex;
+  flex-direction: column;        /* logo em cima, lista no meio, login embaixo */
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 14px;
+  background-color: #8abfff;     /* azul claro do exemplo */
+  border-left: none;
+  border-radius: 0 20px 20px 0;  /* cantos arredondados só à direita */
+  font-family: 'Fira Sans', sans-serif;
+}
+
+/* Logo */
+.side-bar-image img {
+  display: block;
+  height: 50px;
+}
+
+/* Área da lista de navegação (ocupa o espaço do meio) */
+.list {
+  flex: 1;
+  margin-top: 24px;
+}
+
+/* Remove bolinhas e espaçamentos padrão das listas */
+.list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Título "VIZUALIZAR" */
+.list h3 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 400;
+  color: #1a4a8a;                /* azul escuro */
+}
+
+/* Cada item: ícone + link lado a lado */
+.list ul ul li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+/* Ícones do menu (lucide renderiza como <svg>) */
+.list svg {
+  width: 20px;
+  height: 20px;
+  color: #0f172a;                /* ícone escuro */
+  flex-shrink: 0;
+}
+
+/* Links (sem hover: o comportamento global está no styles.css) */
+.list a {
+  color: #eaf3ff;                /* branco azulado; vence o color: inherit global por ser mais específico */
+  font-size: 18px;
+}
+
+/* Rodapé: avatar | nome + tipo | logout
+   Grid com áreas para encaixar h4 e p empilhados entre os ícones */
+.login-side-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "avatar name   logout"
+    "avatar type   logout";
+  align-items: center;
+  column-gap: 8px;
+}
+
+/* Avatar (primeiro svg do rodapé) */
+.login-side-bar svg:first-child {
+  grid-area: avatar;
+  width: 48px;
+  height: 48px;
+  color: #000;
+}
+
+/* Nome do usuário */
+.login-side-bar h4 {
+  grid-area: name;
+  margin: 0;
+  align-self: end;
+  font-size: 17px;
+  font-weight: 400;
+  color: #fff;
+}
+
+/* Tipo do usuário (Admin) */
+.login-side-bar p {
+  grid-area: type;
+  margin: 0;
+  align-self: start;
+  font-size: 13px;
+  color: #eaf3ff;
+}
+
+/* Ícone de logout (último svg do rodapé) */
+.login-side-bar svg:last-child {
+  grid-area: logout;
+  width: 20px;
+  height: 20px;
+  color: #000;
+  cursor: pointer;
+}

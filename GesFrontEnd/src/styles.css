@@ -1,0 +1,21 @@
+/* Fonte do exemplo (Fira Sans) */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500&display=swap');
+
+/* Remove a margem padrão do body, senão sobra borda em volta */
+body {
+  margin: 0;
+    padding: 0;
+
+  background-color: #ffffff; /* fundo branco */
+  color: #1a1a1a;            /* texto escuro, para ler sobre o branco */
+}
+
+a,
+a:link,
+a:visited,
+a:hover,
+a:focus,
+a:active {
+  text-decoration: none;
+  color: inherit;   /* mantém a cor do elemento pai; sem azul padrão nem troca no hover */
+}

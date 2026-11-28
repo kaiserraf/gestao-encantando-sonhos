@@ -1,12 +1,14 @@
 using gesApi.src.DTOs;
 using GesApi.src.DTOs.Ticket;
 using GesApi.src.Services.ServicesInterface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GesApi.src.Controllers {
     [ApiController]
     [Route("[controller]")]
+    [Authorize]
     public class TicketsController : ControllerBase {
         private readonly ITicketService _ticketService;
         public TicketsController(ITicketService ticketService) {

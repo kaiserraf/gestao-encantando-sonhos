@@ -1,0 +1,36 @@
+<div class="side-bar">
+    <div class="side-bar-image">
+        <img
+            src="{{ logoImage }}"
+            alt="Encantando Sonhos Logo"
+            height="50px"
+        >
+    </div>
+    <div class="list">
+        <ul>
+            <li><h3>VIZUALIZAR</h3></li>
+            <ul>
+                <li>
+                    <svg lucideTicket ></svg>
+                    <a href="">Ingressos</a>
+                </li>
+                <li>
+                    <svg lucideUsersRound ></svg>
+                    <a href="">Compradores</a>
+                </li>
+            </ul>
+        </ul>
+    </div>
+    <div class="login-side-bar">
+        <svg lucideCircleUserRound ></svg>
+        <h4>{{ userName }}</h4>
+        <p>{{ userType }}</p>
+        <svg lucideLogOut ></svg>
+    </div>
+</div>
+<!--
+Admin = 1,
+Cashier = 2,
+Kitchen = 3,
+FrontDesk = 4
+-->

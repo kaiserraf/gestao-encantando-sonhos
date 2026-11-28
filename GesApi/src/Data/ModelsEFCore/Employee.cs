@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
+using GesApi.src.Data.ModelsEFCore;
 
 namespace gesApi.src.Data.ModelsEFCore {
     public class Employee {
@@ -8,7 +9,7 @@ namespace gesApi.src.Data.ModelsEFCore {
         public string Cpf { get; set; }
         public string PasswordHash { get; set; }
         public DateTime RegisterDate { get; set; }
-        public int ProfileTypeId { get; set; }
+        public ProfileTypeEnum ProfileTypeId { get; set; }
 
         [ForeignKey(nameof(ProfileTypeId))]
         public ProfileTypes ProfileTypes { get; set; }
@@ -16,7 +17,7 @@ namespace gesApi.src.Data.ModelsEFCore {
         public Employee() {}
 
         public Employee(string name, string phone, string cpf, string passwordHash,
-                        int profileTypeId, DateTime registerDate) {
+                        ProfileTypeEnum profileTypeId, DateTime registerDate) {
             Name = name;
             Phone = phone;
             Cpf = cpf;

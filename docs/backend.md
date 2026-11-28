@@ -1,4 +1,4 @@
-# Documentação Backend Gestão Encantando Sonhos
+# Documentação Backend Gestão Encantando Sonhos - Feijoada
 Sistema de gestão de feijoadas. Este documento contempla apenas o backend do projeto, incluindo arquitetura, configuração, modelo de dados e todas as endpoints da API
 
 

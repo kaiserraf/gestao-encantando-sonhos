@@ -1,11 +1,7 @@
-using System;
-using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
-using System.Reflection.Metadata.Ecma335;
 using System.Security.Claims;
 using System.Text;
-using System.Threading.Tasks;
+using GesApi.src.Data.ModelsEFCore;
 using GesApi.src.Utils.UtilsInterfaces;
 using Microsoft.IdentityModel.Tokens;
 
@@ -17,7 +13,7 @@ namespace GesApi.src.Utils {
             _config = config;
         }
 
-        public async Task<string> CreateAccessToken(long id, int profileTypeId, int addHours) {
+        public async Task<string> CreateAccessToken(long id, ProfileTypeEnum profileTypeId, int addHours) {
             var claims = new[] {
                 new Claim("id", id.ToString()),
                 new Claim("profileTypeId", profileTypeId.ToString())

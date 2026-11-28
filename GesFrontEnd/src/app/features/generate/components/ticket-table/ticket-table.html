@@ -1,0 +1,74 @@
+<div class="ticket-table">
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Tipo Ingresso</th>
+                <th>Valor</th>
+                <th>Quantidade</th>
+                <th>Opções</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>Refeição Local</th>
+                <th>R$XX,XX</th>
+                <th>{{ quantity }}</th>
+                <th>
+                    <app-buttons
+                        (click)="addTicket()"
+                        label="+"
+                    ></app-buttons>
+                    <app-buttons
+                        (click)="removeTicket()"
+                        label="-"
+                    ></app-buttons>
+                </th>
+            </tr>
+            <tr>
+                <th>Refeição Local (Meia)</th>
+                <th>R$XX,XX</th>
+                <th>{{ quantity }}</th>
+                <th>
+                    <app-buttons
+                        (click)="addTicket()"
+                        label="+"
+                    ></app-buttons>
+                    <app-buttons
+                        (click)="removeTicket()"
+                        label="-"
+                    ></app-buttons>
+                </th>
+            </tr>
+            <tr>
+                <th>Marmita Simples</th>
+                <th>R$XX,XX</th>
+                <th>{{ quantity }}</th>
+                <th>
+                    <app-buttons
+                        (click)="addTicket()"
+                        label="+"
+                    ></app-buttons>
+                    <app-buttons
+                        (click)="removeTicket()"
+                        label="-"
+                    ></app-buttons>
+                </th>
+            </tr>
+            <tr>
+                <th>Marmita Completa</th>
+                <th>R$XX,XX</th>
+                <th>{{ quantity }}</th>
+                <th>
+                    <app-buttons
+                        (click)="addTicket()"
+                        label="+"
+                    ></app-buttons>
+                    <app-buttons
+                        (click)="removeTicket()"
+                        label="-"
+                    ></app-buttons>
+                </th>
+            </tr>
+        </tbody>
+    </table>
+</div>

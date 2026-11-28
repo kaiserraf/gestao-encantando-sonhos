@@ -1,6 +1,7 @@
 using gesApi.src.DTOs;
 using gesApi.src.Services.ServicesInterface;
 using gesApi.src.Utils.Exceptions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -42,6 +43,7 @@ namespace gesApi.src.Controller {
             }
         }
 
+        [Authorize]
         [HttpPost("Logout")]
         public async Task<IActionResult> Logout() {
             if (!Request.Cookies.TryGetValue("refreshCookie", out string token)) {

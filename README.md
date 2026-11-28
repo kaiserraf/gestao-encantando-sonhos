@@ -18,6 +18,7 @@ Para rodar o projeto sem erros, é necessário ter:
 - PostgreSQL 18+
 - .NET 10.0+
 - EF Core 10.0+
+- Angular v22
 
 ## Configuração do projeto
 Para configurar o banco de dados, primeiro crie um banco no seu postgreSQL, e configure o `appsettings.json` com as suas informações, você saberá o que tem nele olhando o `appsettings.Example.json`, as principais informações são:

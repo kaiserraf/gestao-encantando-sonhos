@@ -1,6 +1,7 @@
 using GesApi.src.DTOs.Buyer;
 using GesApi.src.DTOs.Employee;
 using GesApi.src.Services.ServicesInterface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,7 @@ namespace GesApi.src.Controllers {
 
     [ApiController]
     [Route("[controller]")]
+    [Authorize]
     public class BuyersController : ControllerBase {
         private readonly IBuyerService _buyerService;
         public BuyersController(IBuyerService buyerService) {
