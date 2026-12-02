@@ -1,0 +1,58 @@
+<div class="buyer-list-table">
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Vendedor</th>
+                <th>Comprador Líder</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (isLoading()) {
+                <tr>
+                    <td colspan="4" class="table-state">Carregando compradores...</td>
+                </tr>
+            } @else if (loadError()) {
+                <tr>
+                    <td colspan="4" class="table-state table-error">{{ loadError() }}</td>
+                </tr>
+            } @else {
+                @for (buyer of visibleBuyers(); track buyer.id) {
+                    <tr>
+                        <td>{{ buyer.name }}</td>
+                        <td>{{ buyer.phone }}</td>
+                        <td>{{ buyer.employeeName }}</td>
+                        <td>{{ buyer.leadBuyerName ?? '-' }}</td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="4" class="table-state">Nenhum comprador encontrado.</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    @if (!isLoading() && !loadError() && totalPages() > 1) {
+        <div class="table-pagination">
+            <button
+                type="button"
+                class="pagination-button"
+                (click)="previousPage()"
+                [disabled]="currentPage() === 1"
+            >
+                Anterior
+            </button>
+            <span class="pagination-info">Página {{ currentPage() }} de {{ totalPages() }}</span>
+            <button
+                type="button"
+                class="pagination-button"
+                (click)="nextPage()"
+                [disabled]="currentPage() === totalPages()"
+            >
+                Próxima
+            </button>
+        </div>
+    }
+</div>

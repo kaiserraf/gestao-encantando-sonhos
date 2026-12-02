@@ -43,7 +43,7 @@ namespace gesApi.src.Controller {
             }
         }
 
-        [Authorize]
+        // [Authorize]
         [HttpPost("Logout")]
         public async Task<IActionResult> Logout() {
             if (!Request.Cookies.TryGetValue("refreshCookie", out string token)) {

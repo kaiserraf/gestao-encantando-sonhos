@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  width: 100%;
+  font-family: 'Fira Sans', sans-serif;
+}
+
+.ticket-list-table {
+  width: 100%;
+  overflow-x: auto;
+  background-color: #edf6ff;
+  border-radius: 20px;
+  padding: 28px 36px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 24px rgba(14, 66, 136, 0.08);
+}
+
+.ticket-list-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+.ticket-list-table th,
+.ticket-list-table td {
+  border: none;
+  color: #0e4288;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.ticket-list-table thead th {
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 1px solid #dee7f3;
+}
+
+.ticket-list-table tbody th,
+.ticket-list-table tbody td {
+  font-weight: 400;
+  padding: 12px 16px;
+  border-bottom: 1px solid #dee7f3;
+}
+
+.ticket-list-table tbody tr:last-child th,
+.ticket-list-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ticket-list-table .table-state {
+  padding: 24px 16px;
+  color: #4a6b96;
+}
+
+.ticket-list-table .table-error {
+  color: #b42318;
+}
+
+.ticket-list-table .table-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #dee7f3;
+}
+
+.ticket-list-table .pagination-button {
+  background-color: #0e4288;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.ticket-list-table .pagination-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ticket-list-table .pagination-info {
+  color: #0e4288;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .ticket-list-table {
+    padding: 20px 16px;
+  }
+}

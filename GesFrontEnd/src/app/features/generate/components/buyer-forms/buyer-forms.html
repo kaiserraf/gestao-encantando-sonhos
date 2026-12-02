@@ -1,16 +1,12 @@
 <div class="buyer-forms">
     <div>
-        <app-name-input></app-name-input>
+        <app-name-input [(value)]="name"></app-name-input>
     </div>
     <div class="buyer-phone">
-        <app-phone-input></app-phone-input>
+        <app-phone-input [(value)]="phone"></app-phone-input>
     </div>
 
     <div class="employee-dropdown">
-        <app-buyer-dropdown></app-buyer-dropdown>
-    </div>
-    <div class="create-tiket-q">
-        <input type="checkbox" id="create-ticket">
-        <label for="create-ticket">Cadastrar Ingressos</label>
+        <app-buyer-dropdown [(value)]="employeeId"></app-buyer-dropdown>
     </div>
 </div>

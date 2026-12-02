@@ -1,0 +1,15 @@
+.buyer-forms {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.buyer-forms > div {
+  max-width: 440px;
+  width: 100%;
+}
+
+.buyer-forms > .employee-dropdown {
+  max-width: 220px;
+  margin-top: 8px;
+}

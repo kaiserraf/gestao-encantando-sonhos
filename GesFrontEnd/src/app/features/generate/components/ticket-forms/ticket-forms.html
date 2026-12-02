@@ -1,6 +1,15 @@
 <div class="ticket-forms">
-    <div class="table">
-        <app-ticket-table></app-ticket-table>
-    </div>
-    <div class="final-value"></div>
+    @if (isLoading()) {
+        <p class="loading-message">Carregando opções de ingressos...</p>
+    } @else if (loadError()) {
+        <p class="error-message">{{ loadError() }}</p>
+    } @else {
+        <div class="table">
+            <app-ticket-table [(tickets)]="tickets"></app-ticket-table>
+        </div>
+        <div class="final-value">
+            <p>Valor Final: </p>
+            <h3>{{ formattedTotal() }}</h3>
+        </div>
+    }
 </div>

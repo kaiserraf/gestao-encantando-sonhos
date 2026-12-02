@@ -11,7 +11,7 @@ namespace GesApi.src.Services {
             _ticketData = ticketData;
         }
 
-        public async Task<Boolean> ClearedTicketById(long id, bool cleared) {
+        public async Task<Boolean> ClearedTicketById(long id) {
             DateTime clearedDate = DateTime.UtcNow;
             return await _ticketData.ClearedTicketById(id, true, clearedDate);
         }
@@ -26,6 +26,19 @@ namespace GesApi.src.Services {
             
             Ticket data = await _ticketData.CreateTicket(t);
             return TransformToResponse(data);
+        }
+
+        public async Task<List<TicketRes>> CreateTicketsBatch(List<TicketReq> tickets) {
+            DateTime buyDate = DateTime.UtcNow;
+            List<Ticket> entities = tickets.Select(ticket => new Ticket(
+                buyDate: buyDate,
+                cleared: ticket.Cleared,
+                mealId: ticket.MealId,
+                buyerId: ticket.BuyerId
+            )).ToList();
+
+            List<Ticket> created = await _ticketData.CreateTicketsBatch(entities);
+            return created.Select(TransformToResponse).ToList();
         }
 
         public async Task<Boolean> DeleteTicket(long id) {

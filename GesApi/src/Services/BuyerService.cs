@@ -53,7 +53,8 @@ namespace GesApi.src.Services {
                 name: buyer.Name,
                 phone: buyer.Phone,
                 employeeId: buyer.EmployeeId,
-                leadBuyerId: buyer.LeadBuyerId
+                leadBuyerId: buyer.LeadBuyerId,
+                id: buyer.Id
             );
         }
     }

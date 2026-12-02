@@ -1,0 +1,92 @@
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { catchError, forkJoin, of } from 'rxjs';
+import { BuyerService } from '../../../../core/services/buyerConnection';
+import { EmployeeService } from '../../../../core/services/employee.service';
+import { BuyerListItem, BuyerResponse } from '../../../../share/models/BuyersModel';
+import { Employee } from '../../../../share/models/employee.model';
+
+const MAX_ITEMS_PER_PAGE = 20;
+
+@Component({
+  imports: [],
+  selector: 'app-buyer-list-table',
+  styleUrl: './buyer-list-table.css',
+  templateUrl: './buyer-list-table.html',
+})
+export class BuyerListTable implements OnInit {
+  private readonly buyerService = inject(BuyerService);
+  private readonly employeeService = inject(EmployeeService);
+
+  buyers = signal<BuyerListItem[]>([]);
+  currentPage = signal<number>(1);
+  isLoading = signal<boolean>(false);
+  loadError = signal<string | null>(null);
+
+  totalPages = computed(() =>
+    Math.max(1, Math.ceil(this.buyers().length / MAX_ITEMS_PER_PAGE))
+  );
+
+  visibleBuyers = computed(() => {
+    const startIndex = (this.currentPage() - 1) * MAX_ITEMS_PER_PAGE;
+    return this.buyers().slice(startIndex, startIndex + MAX_ITEMS_PER_PAGE);
+  });
+
+  ngOnInit(): void {
+    this.loadBuyers();
+  }
+
+  /** Carrega os compradores e resolve nomes de vendedores e compradores líderes. */
+  loadBuyers(): void {
+    this.isLoading.set(true);
+    this.loadError.set(null);
+
+    forkJoin({
+      buyers: this.buyerService.getBuyers(),
+      employees: this.employeeService
+        .getEmployees()
+        .pipe(catchError(() => of([] as Employee[]))),
+    }).subscribe({
+      next: ({ buyers, employees }) => {
+        const employeeMap = new Map<number, string>(
+          employees.map((employee) => [employee.id, employee.name])
+        );
+        const buyerMap = new Map<number, string>(
+          buyers.map((buyer) => [buyer.id, buyer.name])
+        );
+
+        const mappedBuyers: BuyerListItem[] = buyers.map((buyer: BuyerResponse) => ({
+          id: buyer.id,
+          name: buyer.name,
+          phone: buyer.phone,
+          employeeName: employeeMap.get(buyer.employeeId) ?? `#${buyer.employeeId}`,
+          leadBuyerName:
+            buyer.leadBuyerId != null
+              ? (buyerMap.get(buyer.leadBuyerId) ?? `#${buyer.leadBuyerId}`)
+              : null,
+        }));
+
+        this.buyers.set(mappedBuyers);
+        this.currentPage.set(1);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.loadError.set('Não foi possível carregar os compradores.');
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  /** Avança para a próxima página respeitando o total de páginas. */
+  nextPage(): void {
+    if (this.currentPage() < this.totalPages()) {
+      this.currentPage.update((page) => page + 1);
+    }
+  }
+
+  /** Retorna para a página anterior quando disponível. */
+  previousPage(): void {
+    if (this.currentPage() > 1) {
+      this.currentPage.update((page) => page - 1);
+    }
+  }
+}

@@ -1,0 +1,148 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Fira Sans', sans-serif;
+}
+
+.create {
+  width: 100%;
+  max-width: 720px;
+  background-color: #edf6ff;
+  border-radius: 20px;
+  padding: 36px 52px 44px;
+  box-sizing: border-box;
+  color: #0e4288;
+  box-shadow: 0 4px 24px rgba(14, 66, 136, 0.08);
+}
+
+.title h1 {
+  margin: 0 0 28px 0;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #0e4288;
+  text-transform: uppercase;
+}
+
+.create-subtitle {
+  margin: 0 0 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dee7f3;
+  font-size: 17px;
+  font-weight: 400;
+  color: #0e4288;
+}
+
+.buyer-create {
+  position: relative;
+}
+
+.create-tiket-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -36px;
+  margin-left: 270px;
+  margin-bottom: 28px;
+  min-height: 36px;
+}
+
+.create-tiket-checkbox input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid #c1cbd5;
+  border-radius: 3px;
+  background-color: transparent;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.create-tiket-checkbox input[type='checkbox']:checked {
+  background-color: #0e4288;
+  border-color: #0e4288;
+}
+
+.create-tiket-checkbox input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.create-tiket-checkbox input[type='checkbox']:focus-visible {
+  outline: 2px solid rgba(14, 66, 136, 0.3);
+  outline-offset: 2px;
+}
+
+.create-tiket-checkbox label {
+  font-size: 16px;
+  font-weight: 400;
+  color: #0e4288;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ticket-create {
+  margin-top: 8px;
+}
+
+.form-error,
+.form-success {
+  margin: 18px 0 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.form-success {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.generate-button {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #dee7f3;
+  display: flex;
+  justify-content: center;
+  --btn-padding: 12px 34px;
+  --btn-radius: 10px;
+  --btn-font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .create {
+    padding: 28px 20px 32px;
+  }
+
+  .title h1 {
+    font-size: 28px;
+  }
+
+  .create-tiket-checkbox {
+    margin-top: 16px;
+    margin-left: 0;
+    margin-bottom: 20px;
+  }
+}

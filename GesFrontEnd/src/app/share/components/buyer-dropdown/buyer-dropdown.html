@@ -1,9 +1,12 @@
 <div class="employee-dropdown">
     <p>Voluntário</p>
-    <select name="" id="">
-        <option value="">Selecione um item</option>
-        <option value="">op1</option>
-        <option value="">op2</option>
-        <option value="">op3</option>
+    <select [value]="value() ?? ''" (change)="onChange($event)" [disabled]="isLoading()">
+        <option value="">{{ isLoading() ? 'Carregando voluntários...' : 'Selecione um item' }}</option>
+        @for (option of resolvedOptions(); track option.id) {
+            <option [value]="option.id">{{ option.name }}</option>
+        }
     </select>
+    @if (loadError()) {
+        <small>{{ loadError() }}</small>
+    }
 </div>

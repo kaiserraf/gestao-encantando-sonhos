@@ -1,34 +1,25 @@
-// src/app/product.service.ts
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BuyersModels } from '../../share/models/BuyersModel';
+import { Observable } from 'rxjs';
+import { BuyerResponse, BuyersModels } from '../../share/models/BuyersModel';
+import { API_BASE_URL } from '../config/api.config';
 
 @Injectable({ providedIn: 'root' })
 export class BuyerConnection {
-    private http = inject(HttpClient);
-    private baseUrl = 'https://localhost:5192/Buyers'; // from environment.ts in real projects
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = `${API_BASE_URL}/Buyers`;
 
-    postBuyers(buyer:BuyersModels){
-        return this.http.post(`${this.baseUrl}`, buyer);
-    }
+  postBuyers(buyer: BuyersModels): Observable<BuyerResponse> {
+    return this.http.post<BuyerResponse>(this.baseUrl, buyer);
+  }
 
-    getBuyers(){
-        return this.http.get(`${this.baseUrl}`);
-    }
+  getBuyers(): Observable<BuyerResponse[]> {
+    return this.http.get<BuyerResponse[]>(this.baseUrl);
+  }
 
-    getBuyersById(id:number){
-        return this.http.get(`${this.baseUrl}/${id}`);
-    }
-
-    // post /Buyers         OK
-    // get /Buyers          OK
-    // get /Buyers/{id}
-    // post /Buyers/{id}
-    // delete /Buyers/{id}
-    // get /Buyers/Filters -> cancelado momentaneamente
+  getBuyersById(id: number): Observable<BuyerResponse> {
+    return this.http.get<BuyerResponse>(`${this.baseUrl}/${id}`);
+  }
 }
 
-/*
-
-post(url: string, body: any | null, options: { observe?: "body"; responseType: "arraybuffer"; } & HttpClientCommonOptions): Observable<ArrayBuffer>
-*/
+export { BuyerConnection as BuyerService };

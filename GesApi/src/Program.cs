@@ -26,11 +26,15 @@ builder.Services.AddDbContext<GesContext>(options =>
 builder.Services.AddScoped<IUserAuthData, UserAuthData>();
 builder.Services.AddScoped<ITicketsData, TicketData>();
 builder.Services.AddScoped<IBuyerData, BuyerData>();
+builder.Services.AddScoped<IMealData, MealData>();
+builder.Services.AddScoped<IEmployeeData, EmployeeData>();
 
 // service
 builder.Services.AddScoped<IUserAuthService, UserAuthService>();
 builder.Services.AddScoped<ITicketService, TicketService>();
 builder.Services.AddScoped<IBuyerService, BuyerService>();
+builder.Services.AddScoped<IMealService, MealService>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
 // utils
 builder.Services.AddScoped<IAuthenticateUser, AuthenticateUser>();
@@ -50,7 +54,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 });
 
 builder.Services.AddCors(options => {
-    options.AddPolicy("AlloAngular", p => 
+    options.AddPolicy("AllowAngular", p => 
         p.WithOrigins("http://localhost:4200")
         .AllowAnyHeader()
         .AllowAnyMethod());
@@ -72,10 +76,10 @@ if (app.Environment.IsDevelopment()) {
 
 app.UseHttpsRedirection();
 
+app.UseCors("AllowAngular");
+
 app.UseAuthentication();
 app.UseAuthorization();
-
-app.UseCors();
 
 app.MapControllers();
 

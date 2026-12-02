@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, model } from '@angular/core';
 import { NameInput } from '../../../../share/components/name-input/name-input';
 import { PhoneInput } from '../../../../share/components/phone-input/phone-input';
 import { BuyerDropdown } from '../../../../share/components/buyer-dropdown/buyer-dropdown';
@@ -9,4 +9,8 @@ import { BuyerDropdown } from '../../../../share/components/buyer-dropdown/buyer
   styleUrl: './buyer-forms.css',
   templateUrl: './buyer-forms.html',
 })
-export class BuyerForms {}
+export class BuyerForms {
+  name = model<string>('');
+  phone = model<string>('');
+  employeeId = model<number | null>(null);
+}

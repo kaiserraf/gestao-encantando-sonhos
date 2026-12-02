@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GesApi.src.Controllers {
     [ApiController]
     [Route("[controller]")]
-    [Authorize]
+    // [Authorize]
     public class TicketsController : ControllerBase {
         private readonly ITicketService _ticketService;
         public TicketsController(ITicketService ticketService) {
@@ -19,6 +19,21 @@ namespace GesApi.src.Controllers {
         public async Task<IActionResult> CreateNewTicket([FromBody] TicketReq ticket) {
             try {
                 TicketRes res = await _ticketService.CreateTicket(ticket);
+                return Created("", res);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+        }
+
+        [HttpPost("batch")]
+        public async Task<IActionResult> CreateNewTicketsBatch([FromBody] List<TicketReq> tickets) {
+            if (tickets is null || tickets.Count == 0) {
+                return BadRequest("A lista de ingressos não pode estar vazia.");
+            }
+
+            try {
+                List<TicketRes> res = await _ticketService.CreateTicketsBatch(tickets);
                 return Created("", res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
@@ -63,9 +78,9 @@ namespace GesApi.src.Controllers {
         }
         
         [HttpPost("{id:long}")]
-        public async Task<IActionResult> ClearedTicketById([FromRoute] long id, [FromBody] bool cleared) {
+        public async Task<IActionResult> ClearedTicketById([FromRoute] long id) {
             try {
-                Boolean res = await _ticketService.ClearedTicketById(id, cleared);
+                Boolean res = await _ticketService.ClearedTicketById(id);
                 return Ok(res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {

@@ -1,12 +1,117 @@
 # Documentação Frontend Gestão Encantando Sonhos - Feijoada
-Sistema de gestão de feijoadas. Este documento contempla apenas o frontend do projeto, incluindo componentes, configuração, padrão de design, modelos, etc.
+
+Sistema de gestão de feijoadas. Este documento contempla apenas o frontend do projeto, incluindo arquitetura, rotas, serviços, modelos, componentes e padrão visual.
 
 ## 1. Visão Geral
-O frontend é construido com Angular v22
 
+- **Framework:** Angular `^22.2.0` (standalone components, Signals, `model()`, `computed()`, `inject()`).
+- **Ícones:** `@lucide/angular` (`^1.76.0`).
+- **Estilização:** CSS por componente + estilos globais em `src/styles.css` com fonte `Fira Sans` (Google Fonts), fundo `#ffffff` e texto `#1a1a1a`.
+- **Testes:** Vitest (`^5.0.0`) com `jsdom`.
+- **API Base:** `http://localhost:5192` (definida em `src/app/core/config/api.config.ts`).
 
-## Criar novo componente
-ng generate component components/[nome-do-componente]
+---
 
-## Rodar servidor
-ng serve -o
+## 2. Estrutura de Pastas (`GesFrontEnd/src/app`)
+
+```
+src/app/
+├── app.config.ts               # Providers globais (Router, HttpClient + authInterceptor, Lucide)
+├── app.routes.ts               # Rotas lazy-loaded da aplicação
+├── app.ts / app.html / app.css # Componente raiz (<router-outlet>)
+├── core/
+│   ├── config/                 # URL base da API
+│   ├── interceptors/           # authInterceptor (Bearer token via localStorage)
+│   ├── layout/sidebar/         # Componente de navegação lateral (Sidebar)
+│   └── services/               # Serviços HTTP (Buyers, Employees, Meals, Tickets)
+├── features/
+│   ├── home/pages/home/        # Página inicial
+│   ├── generate/               # Fluxo de cadastro de comprador e geração de ingressos
+│   │   ├── pages/new-ticket-buyer/
+│   │   └── components/         # create, buyer-forms, ticket-forms, ticket-table
+│   └── lists/                  # Listagens de compradores e ingressos
+│       ├── pages/list-buyers/
+│       ├── pages/list-ticket/
+│       └── components/         # buyer-list-table, ticket-list-table, ticket-status
+└── share/
+    ├── components/             # buttons, buyer-dropdown, name-input, phone-input
+    └── models/                 # Interfaces TypeScript e barrel index.ts
+```
+
+---
+
+## 3. Rotas (`app.routes.ts`)
+
+Todas as rotas utilizam carregamento sob demanda (`loadComponent`):
+
+| Caminho | Página | Descrição |
+|---|---|---|
+| `/` | `Home` | Página inicial com `Sidebar` |
+| `/newSale` | `NewTicketBuyer` | Cadastro de comprador e geração de ingressos |
+| `/buyers` | `ListBuyers` | Listagem de compradores |
+| `/tickets` | `ListTicket` | Listagem de ingressos |
+
+---
+
+## 4. Camada Core (`core/`)
+
+### 4.1 Configuração e Autenticação
+- `API_BASE_URL` (`core/config/api.config.ts`): aponta para `http://localhost:5192`.
+- `authInterceptor` (`core/interceptors/auth.interceptor.ts`): intercepta requisições HTTP e injeta o header `Authorization: Bearer <token>` caso exista `access_token` ou `token` no `localStorage`.
+
+### 4.2 Serviços HTTP (`core/services/`)
+
+| Serviço | Endpoint Base | Métodos |
+|---|---|---|
+| `BuyerConnection` (alias `BuyerService`) | `/Buyers` | `postBuyers(buyer)`, `getBuyers()`, `getBuyersById(id)` |
+| `EmployeeService` | `/Employees` | `getEmployees()` |
+| `MealService` | `/Meals` | `getMeals()`, `getMealById(id)` |
+| `TicketService` | `/Tickets` | `createTicket(ticket)`, `createTicketsBatch(tickets)`, `getTickets()` |
+
+---
+
+## 5. Modelos (`share/models/`)
+
+Exportados via `share/models/index.ts`:
+
+- **`BuyersModels` / `BuyerResponse` / `BuyerListItem`** (`BuyersModel.ts`):
+  - `id?: number` (`number` em `BuyerResponse`), `name: string`, `phone: string`, `employeeId: number`, `leadBuyerId?: number | null`.
+  - `BuyerListItem`: `id: number`, `name: string`, `phone: string`, `employeeName: string`, `leadBuyerName: string | null`.
+- **`Employee` / `EmployeeOption`** (`employee.model.ts`):
+  - `id: number`, `name: string`.
+- **`Meal`** (`meal.model.ts`):
+  - `id: number`, `mealName: string`, `items: string[]`, `price: number`.
+- **`Ticket`** (`ticket.model.ts`, modelo de UI):
+  - `mealId: number`, `name: string`, `price?: number | null`, `quantity: number`.
+- **`CreateTicketDto`** (`ticket.model.ts`):
+  - `cleared: boolean`, `mealId: number`, `buyerId: number`.
+- **`TicketResponse`** (`ticket.model.ts`):
+  - `id: number`, `buyDate: string`, `cleared: boolean`, `clearedDate?: string | null`, `mealId: number`, `buyerId: number`.
+- **`TicketStatusType` / `TicketListItem`** (`ticket.model.ts`):
+  - `TicketStatusType`: `'Pago' | 'Usado' | 'Cancelado' | 'Reservado'`.
+  - `TicketListItem`: `id: number`, `buyerName: string`, `mealName: string`, `buyDate: string`, `status: TicketStatusType`, `clearedDate: string | null`.
+
+---
+
+## 6. Features e Componentes
+
+### 6.1 `generate` (`/newSale`)
+- **`NewTicketBuyer`**: página que reúne `Sidebar` e `Create`.
+- **`Create`**: orquestra o formulário de comprador (`buyerName`, `buyerPhone`, `employeeId`), checkbox opcional para gerar ingressos (`createTicketCheckBox`) e envio para `BuyerService` + `TicketService` (`createTicketsBatch`).
+- **`BuyerForms`**: agrupa `NameInput`, `PhoneInput` e `BuyerDropdown` usando `model()` para two-way binding com `Create`.
+- **`TicketForms`**: carrega as refeições via `MealService.getMeals()`, inicializa os itens de `Ticket` e calcula o total em centavos (`totalCents`, `totalValue`, `formattedTotal` em `pt-BR`/`BRL`).
+- **`TicketTable`**: exibe a tabela de ingressos com incremento/decremento imutável de `quantity` por `mealId` e placeholder `R$XX,XX` quando não há preço.
+
+### 6.2 `lists` (`/buyers`, `/tickets`)
+- **`ListBuyers`**: página de compradores com `Sidebar` e `BuyerListTable`.
+- **`BuyerListTable`**: exibe a listagem de compradores carregada de `BuyerService` e `EmployeeService` (nome, telefone, vendedor e comprador líder), com estados de carregamento, vazio e erro.
+- **`ListTicket`**: página de ingressos com `Sidebar` e `TicketListTable`.
+- **`TicketListTable`**: exibe a listagem de ingressos carregada de `TicketService`, `BuyerService` e `MealService` (usuário, tipo marmita, data da compra, status, data da baixa e opções), com estados de carregamento, vazio e erro.
+- **`TicketStatus`**: badge visual para os status (`Pago`, `Usado`, `Cancelado`, `Reservado`) e cores associadas (`status-green`, `status-gray`, `status-red`, `status-yellow`).
+
+### 6.3 Componentes Compartilhados (`share/components/` e `core/layout/`)
+- `Sidebar` (`core/layout/sidebar`): menu lateral de navegação.
+- `Buttons` (`share/components/buttons`): botão reutilizável.
+- `BuyerDropdown` (`share/components/buyer-dropdown`): seleção de vendedor/funcionário.
+- `NameInput` (`share/components/name-input`): campo de nome.
+- `PhoneInput` (`share/components/phone-input`): campo de telefone.

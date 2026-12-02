@@ -1,0 +1,35 @@
+:host {
+  display: inline-block;
+}
+
+.buttons {
+  display: inline-flex;
+}
+
+button {
+  background-color: var(--btn-bg, #0e4288);
+  color: var(--btn-color, #ffffff);
+  border: none;
+  border-radius: var(--btn-radius, 10px);
+  padding: var(--btn-padding, 12px 32px);
+  min-width: var(--btn-min-width, auto);
+  font-family: 'Fira Sans', sans-serif;
+  font-size: var(--btn-font-size, 15px);
+  font-weight: 400;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--btn-bg-hover, #0a3269);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

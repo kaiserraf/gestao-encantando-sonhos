@@ -18,6 +18,20 @@ namespace GesApi.src.Data {
             return ticket;
         }
 
+        public async Task<List<Ticket>> CreateTicketsBatch(List<Ticket> tickets) {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            try {
+                await _context.Tickets.AddRangeAsync(tickets);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return tickets;
+            }
+            catch {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
+
         public async Task<Boolean> DeleteTicketById(long id) {
             Ticket ticketDb = await _context.Tickets.FindAsync(id);
             if(ticketDb is null) throw new KeyNotFoundException("ESSE TICKET NÃO EXISTE");
@@ -27,7 +41,10 @@ namespace GesApi.src.Data {
         }
 
         public async Task<List<Ticket>> ReadAllTickets() {
-            return await _context.Tickets.ToListAsync();
+            return await _context.Tickets
+                .AsNoTracking()
+                .OrderBy(t => t.Id)
+                .ToListAsync();
         }
 
         public async Task<Ticket> ReadTicketById(long id) {

@@ -9,7 +9,7 @@ namespace GesApi.src.Controllers {
 
     [ApiController]
     [Route("[controller]")]
-    [Authorize]
+    // [Authorize]
     public class BuyersController : ControllerBase {
         private readonly IBuyerService _buyerService;
         public BuyersController(IBuyerService buyerService) {

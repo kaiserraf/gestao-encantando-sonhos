@@ -7,6 +7,7 @@ import { Component, Input } from '@angular/core';
   templateUrl: './buttons.html',
 })
 export class Buttons {
-  @Input()
-  label: string = "botão"
+  @Input() label: string = 'botão';
+  @Input() disabled: boolean = false;
+  @Input() type: 'button' | 'submit' = 'button';
 }

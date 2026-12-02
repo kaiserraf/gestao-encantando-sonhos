@@ -1,5 +1,5 @@
 <div class="ticket-table">
-    <table border="1">
+    <table>
         <thead>
             <tr>
                 <th>Tipo Ingresso</th>
@@ -9,66 +9,24 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <th>Refeição Local</th>
-                <th>R$XX,XX</th>
-                <th>{{ quantity }}</th>
-                <th>
-                    <app-buttons
-                        (click)="addTicket()"
-                        label="+"
-                    ></app-buttons>
-                    <app-buttons
-                        (click)="removeTicket()"
-                        label="-"
-                    ></app-buttons>
-                </th>
-            </tr>
-            <tr>
-                <th>Refeição Local (Meia)</th>
-                <th>R$XX,XX</th>
-                <th>{{ quantity }}</th>
-                <th>
-                    <app-buttons
-                        (click)="addTicket()"
-                        label="+"
-                    ></app-buttons>
-                    <app-buttons
-                        (click)="removeTicket()"
-                        label="-"
-                    ></app-buttons>
-                </th>
-            </tr>
-            <tr>
-                <th>Marmita Simples</th>
-                <th>R$XX,XX</th>
-                <th>{{ quantity }}</th>
-                <th>
-                    <app-buttons
-                        (click)="addTicket()"
-                        label="+"
-                    ></app-buttons>
-                    <app-buttons
-                        (click)="removeTicket()"
-                        label="-"
-                    ></app-buttons>
-                </th>
-            </tr>
-            <tr>
-                <th>Marmita Completa</th>
-                <th>R$XX,XX</th>
-                <th>{{ quantity }}</th>
-                <th>
-                    <app-buttons
-                        (click)="addTicket()"
-                        label="+"
-                    ></app-buttons>
-                    <app-buttons
-                        (click)="removeTicket()"
-                        label="-"
-                    ></app-buttons>
-                </th>
-            </tr>
+            @for (ticket of tickets(); track ticket.mealId) {
+                <tr>
+                    <th>{{ ticket.name }}</th>
+                    <th>{{ displayValue(ticket) }}</th>
+                    <th>{{ ticket.quantity }}</th>
+                    <th>
+                        <app-buttons
+                            (click)="addTicket(ticket)"
+                            label="+"
+                        ></app-buttons>
+                        <app-buttons
+                            (click)="removeTicket(ticket)"
+                            [disabled]="ticket.quantity === 0"
+                            label="-"
+                        ></app-buttons>
+                    </th>
+                </tr>
+            }
         </tbody>
     </table>
 </div>

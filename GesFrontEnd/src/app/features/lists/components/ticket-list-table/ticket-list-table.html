@@ -1,0 +1,73 @@
+<div class="ticket-list-table">
+    @if (errorMessage()) {
+        <p class="table-state table-error">{{ errorMessage() }}</p>
+    }
+    <table>
+        <thead>
+            <tr>
+                <th>Usuário</th>
+                <th>Tipo Marmita</th>
+                <th>Data Compra</th>
+                <th>Status</th>
+                <th>Data Baixa</th>
+                <th>Opções</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (isLoading()) {
+                <tr>
+                    <td colspan="6" class="table-state">Carregando ingressos...</td>
+                </tr>
+            } @else if (loadError()) {
+                <tr>
+                    <td colspan="6" class="table-state table-error">{{ loadError() }}</td>
+                </tr>
+            } @else {
+                @for (ticket of visibleTickets(); track ticket.id) {
+                    <tr>
+                        <td>{{ ticket.buyerName }}</td>
+                        <td>{{ ticket.mealName }}</td>
+                        <td>{{ formatDate(ticket.buyDate) }}</td>
+                        <td>
+                            <app-ticket-status [status]="ticket.status"></app-ticket-status>
+                        </td>
+                        <td>{{ formatDate(ticket.clearedDate) }}</td>
+                        <td>
+                            <app-buttons
+                                label="Baixa"
+                                (click)="clearedTicket(ticket)"
+                                [disabled]="ticket.status === 'Usado'"
+                            ></app-buttons>
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="6" class="table-state">Nenhum ingresso encontrado.</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    @if (!isLoading() && !loadError() && totalPages() > 1) {
+        <div class="table-pagination">
+            <button
+                type="button"
+                class="pagination-button"
+                (click)="previousPage()"
+                [disabled]="currentPage() === 1"
+            >
+                <
+            </button>
+            <span class="pagination-info">Página {{ currentPage() }} de {{ totalPages() }}</span>
+            <button
+                type="button"
+                class="pagination-button"
+                (click)="nextPage()"
+                [disabled]="currentPage() === totalPages()"
+            >
+                >
+            </button>
+        </div>
+    }
+</div>

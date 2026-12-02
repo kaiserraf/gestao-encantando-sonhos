@@ -24,7 +24,7 @@
 /* Logo */
 .side-bar-image img {
   display: block;
-  height: 50px;
+  height: 60px;
 }
 
 /* Área da lista de navegação (ocupa o espaço do meio) */
@@ -60,7 +60,7 @@
 .list svg {
   width: 20px;
   height: 20px;
-  color: #0f172a;                /* ícone escuro */
+  color: #ffffff;                /* ícone escuro */
   flex-shrink: 0;
 }
 
@@ -87,7 +87,7 @@
   grid-area: avatar;
   width: 48px;
   height: 48px;
-  color: #000;
+  color: #ffffff;
 }
 
 /* Nome do usuário */
@@ -114,6 +114,10 @@
   grid-area: logout;
   width: 20px;
   height: 20px;
-  color: #000;
+  color: #ffffff;
   cursor: pointer;
+}
+
+.lucide-icon {
+  color: #ffffff;
 }
