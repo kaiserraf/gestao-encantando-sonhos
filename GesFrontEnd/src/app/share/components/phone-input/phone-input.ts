@@ -1,4 +1,5 @@
-import { Component, model } from '@angular/core';
+import { Component, computed, model } from '@angular/core';
+import { extractPhoneDigits, formatPhone } from '../../utils/phone.utils';
 
 @Component({
   imports: [],
@@ -8,9 +9,12 @@ import { Component, model } from '@angular/core';
 })
 export class PhoneInput {
   value = model<string>('');
+  formattedValue = computed(() => formatPhone(this.value()));
 
   onInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.value.set(input.value);
+    const digits = extractPhoneDigits(input.value);
+    input.value = formatPhone(digits);
+    this.value.set(digits);
   }
 }

@@ -57,5 +57,19 @@ namespace GesApi.src.Data {
 
             return dataBuyer;            
         }
+
+        public async Task<List<Buyer>> CreateBuyerBatch(List<Buyer> buyers) {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            try {
+                await _context.Buyers.AddRangeAsync(buyers);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return buyers;
+            }
+            catch {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
     }
 }

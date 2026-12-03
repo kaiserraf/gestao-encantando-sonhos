@@ -9,6 +9,8 @@ Leia este arquivo inteiro antes de alterar código.
 - Stack **backend** (`GesApi/`): .NET + ASP.NET Core + EF Core + PostgreSQL (Npgsql), JWT + refresh token, BCrypt.
 - Stack **frontend** (`GesFrontEnd/`): Angular v22, Lucide Icons
 - Documentação viva: disponivel em `docs/`
+- Para alterar/criar features no frontend, leia: `FRONTEND_CONVENTIONS.md`
+- Para alterar/criar features no backend, leia: `BACKEND_CONVENTIONS.md`
 
 ## 1. Como se comportar
 - Responda e comente em **português**. Identificadores de código em **inglês** (padrão do projeto).

@@ -8,7 +8,7 @@ Sistema de gestão de feijoadas. Este documento contempla apenas o frontend do p
 - **Ícones:** `@lucide/angular` (`^1.76.0`).
 - **Estilização:** CSS por componente + estilos globais em `src/styles.css` com fonte `Fira Sans` (Google Fonts), fundo `#ffffff` e texto `#1a1a1a`.
 - **Testes:** Vitest (`^5.0.0`) com `jsdom`.
-- **API Base:** `http://localhost:5192` (definida em `src/app/core/config/api.config.ts`).
+- **API Base:** definida por ambiente em `src/environments/` e exposta via `API_BASE_URL` em `src/app/core/config/api.config.ts`.
 
 ---
 
@@ -16,7 +16,7 @@ Sistema de gestão de feijoadas. Este documento contempla apenas o frontend do p
 
 ```
 src/app/
-├── app.config.ts               # Providers globais (Router, HttpClient + authInterceptor, Lucide)
+├── app.config.ts               # Providers globais (Router, HttpClient + authInterceptor)
 ├── app.routes.ts               # Rotas lazy-loaded da aplicação
 ├── app.ts / app.html / app.css # Componente raiz (<router-outlet>)
 ├── core/
@@ -35,7 +35,8 @@ src/app/
 │       └── components/         # buyer-list-table, ticket-list-table, ticket-status
 └── share/
     ├── components/             # buttons, buyer-dropdown, name-input, phone-input
-    └── models/                 # Interfaces TypeScript e barrel index.ts
+    ├── models/                 # Interfaces TypeScript e barrel index.ts
+    └── utils/                  # Utilitários compartilhados (currency.utils, phone.utils)
 ```
 
 ---
@@ -56,17 +57,17 @@ Todas as rotas utilizam carregamento sob demanda (`loadComponent`):
 ## 4. Camada Core (`core/`)
 
 ### 4.1 Configuração e Autenticação
-- `API_BASE_URL` (`core/config/api.config.ts`): aponta para `http://localhost:5192`.
+- `API_BASE_URL` (`core/config/api.config.ts`): lê `environment.apiBaseUrl` (`src/environments/`).
 - `authInterceptor` (`core/interceptors/auth.interceptor.ts`): intercepta requisições HTTP e injeta o header `Authorization: Bearer <token>` caso exista `access_token` ou `token` no `localStorage`.
 
 ### 4.2 Serviços HTTP (`core/services/`)
 
 | Serviço | Endpoint Base | Métodos |
 |---|---|---|
-| `BuyerConnection` (alias `BuyerService`) | `/Buyers` | `postBuyers(buyer)`, `getBuyers()`, `getBuyersById(id)` |
+| `BuyerService` (`buyer.service.ts`) | `/Buyers` | `postBuyers(buyer)`, `postBuyersBatch(buyers)`, `getBuyers()`, `getBuyersById(id)` |
 | `EmployeeService` | `/Employees` | `getEmployees()` |
 | `MealService` | `/Meals` | `getMeals()`, `getMealById(id)` |
-| `TicketService` | `/Tickets` | `createTicket(ticket)`, `createTicketsBatch(tickets)`, `getTickets()` |
+| `TicketService` | `/Tickets` | `createTicket(ticket)`, `createTicketsBatch(tickets)`, `getTickets()`, `clearedTicket(id)` |
 
 ---
 
@@ -74,7 +75,7 @@ Todas as rotas utilizam carregamento sob demanda (`loadComponent`):
 
 Exportados via `share/models/index.ts`:
 
-- **`BuyersModels` / `BuyerResponse` / `BuyerListItem`** (`BuyersModel.ts`):
+- **`Buyer` / `BuyerResponse` / `BuyerListItem`** (`buyer.model.ts`):
   - `id?: number` (`number` em `BuyerResponse`), `name: string`, `phone: string`, `employeeId: number`, `leadBuyerId?: number | null`.
   - `BuyerListItem`: `id: number`, `name: string`, `phone: string`, `employeeName: string`, `leadBuyerName: string | null`.
 - **`Employee` / `EmployeeOption`** (`employee.model.ts`):
@@ -97,8 +98,8 @@ Exportados via `share/models/index.ts`:
 
 ### 6.1 `generate` (`/newSale`)
 - **`NewTicketBuyer`**: página que reúne `Sidebar` e `Create`.
-- **`Create`**: orquestra o formulário de comprador (`buyerName`, `buyerPhone`, `employeeId`), checkbox opcional para gerar ingressos (`createTicketCheckBox`) e envio para `BuyerService` + `TicketService` (`createTicketsBatch`).
-- **`BuyerForms`**: agrupa `NameInput`, `PhoneInput` e `BuyerDropdown` usando `model()` para two-way binding com `Create`.
+- **`Create`**: orquestra o formulário de comprador (`buyerName`, `buyerPhone`, `employeeId`), checkbox opcional para cadastrar dependentes (`createDependentsCheckBox`, `dependentNames`), checkbox opcional para gerar ingressos (`createTicketCheckBox`) e envio para `BuyerService` (`postBuyers` e `postBuyersBatch` com `leadBuyerId` herdando telefone e funcionário do comprador pai) + `TicketService` (`createTicketsBatch`).
+- **`BuyerForms`**: agrupa `NameInput`, `PhoneInput`, `BuyerDropdown` e o cadastro opcional de dependentes (checkbox `Cadastrar Dependentes`, campos dinâmicos de nome, botão `Novo Dependente` e remoção de dependentes extras) usando `model()` para two-way binding com `Create`.
 - **`TicketForms`**: carrega as refeições via `MealService.getMeals()`, inicializa os itens de `Ticket` e calcula o total em centavos (`totalCents`, `totalValue`, `formattedTotal` em `pt-BR`/`BRL`).
 - **`TicketTable`**: exibe a tabela de ingressos com incremento/decremento imutável de `quantity` por `mealId` e placeholder `R$XX,XX` quando não há preço.
 
@@ -113,5 +114,5 @@ Exportados via `share/models/index.ts`:
 - `Sidebar` (`core/layout/sidebar`): menu lateral de navegação.
 - `Buttons` (`share/components/buttons`): botão reutilizável.
 - `BuyerDropdown` (`share/components/buyer-dropdown`): seleção de vendedor/funcionário.
-- `NameInput` (`share/components/name-input`): campo de nome.
-- `PhoneInput` (`share/components/phone-input`): campo de telefone.
+- `NameInput` (`share/components/name-input`): campo de nome com `label` configurável (padrão `'Nome'`).
+- `PhoneInput` (`share/components/phone-input`): campo de telefone com formatação `(XX) X XXXX-XXXX` e limite de 11 dígitos.

@@ -1,4 +1,4 @@
-import { Component, model } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,6 +7,7 @@ import { Component, model } from '@angular/core';
   templateUrl: './name-input.html',
 })
 export class NameInput {
+  label = input<string>('Nome');
   value = model<string>('');
 
   onInput(event: Event): void {

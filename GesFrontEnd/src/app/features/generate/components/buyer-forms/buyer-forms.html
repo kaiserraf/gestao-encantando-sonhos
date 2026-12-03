@@ -9,4 +9,45 @@
     <div class="employee-dropdown">
         <app-buyer-dropdown [(value)]="employeeId"></app-buyer-dropdown>
     </div>
+    <div class="create-dependents-checkbox">
+        <input
+            type="checkbox"
+            id="create-dependent"
+            [checked]="createDependents()"
+            (change)="toggleCreateDependents()"
+        />
+        <label for="create-dependent">Cadastrar Dependentes</label>
+    </div>
+
+    @if (createDependents()) {
+        <div class="create-dependents">
+            @for (dependentName of dependentNames(); track $index) {
+                <div class="dependent-row">
+                    <app-name-input
+                        class="dependent-input"
+                        [label]="'Nome do Dependente ' + ($index + 1)"
+                        [value]="dependentName"
+                        (valueChange)="updateDependentName($index, $event)"
+                    ></app-name-input>
+                    @if (dependentNames().length > 1) {
+                        <button
+                            type="button"
+                            class="remove-dependent-btn"
+                            (click)="removeDependent($index)"
+                            [attr.aria-label]="'Remover dependente ' + ($index + 1)"
+                            title="Remover dependente"
+                        >
+                            <svg lucideTrash2 class="lucide-icon"></svg>
+                        </button>
+                    }
+                </div>
+            }
+            <div class="add-dependent-action">
+                <app-buttons
+                    label="Novo Dependente"
+                    (click)="addDependent()"
+                ></app-buttons>
+            </div>
+        </div>
+    }
 </div>

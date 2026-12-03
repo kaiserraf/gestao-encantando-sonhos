@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { finalize, of, switchMap } from 'rxjs';
+import { finalize, forkJoin, of, switchMap } from 'rxjs';
 import { Buttons } from '../../../../share/components/buttons/buttons';
 import { TicketForms } from '../ticket-forms/ticket-forms';
 import { BuyerForms } from '../buyer-forms/buyer-forms';
-import { BuyerService } from '../../../../core/services/buyerConnection';
+import { BuyerService } from '../../../../core/services/buyer.service';
 import { TicketService } from '../../../../core/services/ticket.service';
-import { CreateTicketDto, Ticket } from '../../../../share/models/ticket.model';
+import { Buyer, BuyerResponse } from '../../../../share/models/buyer.model';
+import { CreateTicketDto, Ticket, TicketResponse } from '../../../../share/models/ticket.model';
 
 @Component({
   imports: [Buttons, BuyerForms, TicketForms],
@@ -20,6 +21,9 @@ export class Create {
   buyerName = signal<string>('');
   buyerPhone = signal<string>('');
   employeeId = signal<number | null>(null);
+
+  createDependentsCheckBox = signal<boolean>(false);
+  dependentNames = signal<string[]>([]);
 
   createTicketCheckBox = signal<boolean>(false);
   tickets = signal<Ticket[]>([]);
@@ -59,6 +63,17 @@ export class Create {
       return;
     }
 
+    const trimmedDependents = this.dependentNames().map((dep) => dep.trim());
+    if (
+      this.createDependentsCheckBox() &&
+      (trimmedDependents.length === 0 || trimmedDependents.some((dep) => !dep))
+    ) {
+      this.errorMessage.set(
+        'Por favor, preencha o nome de todos os dependentes ou desmarque a opção "Cadastrar Dependentes".'
+      );
+      return;
+    }
+
     const selectedTickets = this.tickets().filter((t) => t.quantity > 0);
     if (this.createTicketCheckBox() && selectedTickets.length === 0) {
       this.errorMessage.set(
@@ -77,32 +92,43 @@ export class Create {
       })
       .pipe(
         switchMap((createdBuyer) => {
-          if (!this.createTicketCheckBox() || selectedTickets.length === 0) {
-            return of([]);
-          }
+          const dependents$ =
+            this.createDependentsCheckBox() && trimmedDependents.length > 0
+              ? this.buyerService.postBuyersBatch(
+                  trimmedDependents.map(
+                    (depName): Buyer => ({
+                      name: depName,
+                      phone,
+                      employeeId: empId,
+                      leadBuyerId: createdBuyer.id,
+                    })
+                  )
+                )
+              : of<BuyerResponse[]>([]);
 
-          const payload: CreateTicketDto[] = [];
-          for (const item of selectedTickets) {
-            for (let i = 0; i < item.quantity; i++) {
-              payload.push({
-                cleared: false,
-                mealId: item.mealId,
-                buyerId: createdBuyer.id,
-              });
+          let tickets$ = of<TicketResponse[]>([]);
+          if (this.createTicketCheckBox() && selectedTickets.length > 0) {
+            const payload: CreateTicketDto[] = [];
+            for (const item of selectedTickets) {
+              for (let i = 0; i < item.quantity; i++) {
+                payload.push({
+                  cleared: false,
+                  mealId: item.mealId,
+                  buyerId: createdBuyer.id,
+                });
+              }
             }
+            tickets$ = this.ticketService.createTicketsBatch(payload);
           }
 
-          return this.ticketService.createTicketsBatch(payload);
+          return forkJoin({ dependents: dependents$, tickets: tickets$ });
         }),
         finalize(() => this.isSubmitting.set(false))
       )
       .subscribe({
-        next: (createdTickets) => {
-          const count = createdTickets.length;
+        next: ({ dependents, tickets }) => {
           this.successMessage.set(
-            count > 0
-              ? `Comprador e ${count} ingresso(s) cadastrados com sucesso!`
-              : 'Comprador cadastrado com sucesso!'
+            this.buildSuccessMessage(dependents.length, tickets.length)
           );
           this.resetForm();
         },
@@ -116,10 +142,25 @@ export class Create {
       });
   }
 
+  private buildSuccessMessage(dependentsCount: number, ticketsCount: number): string {
+    if (dependentsCount > 0 && ticketsCount > 0) {
+      return `Comprador, ${dependentsCount} dependente(s) e ${ticketsCount} ingresso(s) cadastrados com sucesso!`;
+    }
+    if (dependentsCount > 0) {
+      return `Comprador e ${dependentsCount} dependente(s) cadastrados com sucesso!`;
+    }
+    if (ticketsCount > 0) {
+      return `Comprador e ${ticketsCount} ingresso(s) cadastrados com sucesso!`;
+    }
+    return 'Comprador cadastrado com sucesso!';
+  }
+
   private resetForm(): void {
     this.buyerName.set('');
     this.buyerPhone.set('');
     this.employeeId.set(null);
+    this.createDependentsCheckBox.set(false);
+    this.dependentNames.set([]);
     this.createTicketCheckBox.set(false);
     this.tickets.update((list) => list.map((item) => ({ ...item, quantity: 0 })));
   }

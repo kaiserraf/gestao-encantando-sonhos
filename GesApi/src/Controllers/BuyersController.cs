@@ -27,6 +27,24 @@ namespace GesApi.src.Controllers {
             }
         }
 
+        [HttpPost("batch")]
+        public async Task<IActionResult> CreateNewBuyersBatch([FromBody] List<BuyerReqRes> buyers) {
+            if(buyers.Count == 0 || buyers is null) {
+                return StatusCode(
+                    StatusCodes.Status400BadRequest,
+                    "A lista de Compradores não pode estar vazia."
+                );
+            }
+
+            try {
+                List<BuyerReqRes> res = await _buyerService.CreateBuyersBatch(buyers);
+                return Created("", res);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+        }
+
         [HttpGet("")]
         public async Task<IActionResult> ReadAllBuyers() {
             try {

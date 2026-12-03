@@ -41,17 +41,17 @@
   position: relative;
 }
 
-.create-tiket-checkbox {
+.create-ticket-checkbox {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: -36px;
-  margin-left: 270px;
-  margin-bottom: 28px;
+  margin-top: 16px;
+  margin-left: 0;
+  margin-bottom: 24px;
   min-height: 36px;
 }
 
-.create-tiket-checkbox input[type='checkbox'] {
+.create-ticket-checkbox input[type='checkbox'] {
   appearance: none;
   -webkit-appearance: none;
   width: 16px;
@@ -66,12 +66,12 @@
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.create-tiket-checkbox input[type='checkbox']:checked {
+.create-ticket-checkbox input[type='checkbox']:checked {
   background-color: #0e4288;
   border-color: #0e4288;
 }
 
-.create-tiket-checkbox input[type='checkbox']:checked::after {
+.create-ticket-checkbox input[type='checkbox']:checked::after {
   content: '';
   position: absolute;
   left: 4px;
@@ -83,12 +83,12 @@
   transform: rotate(45deg);
 }
 
-.create-tiket-checkbox input[type='checkbox']:focus-visible {
+.create-ticket-checkbox input[type='checkbox']:focus-visible {
   outline: 2px solid rgba(14, 66, 136, 0.3);
   outline-offset: 2px;
 }
 
-.create-tiket-checkbox label {
+.create-ticket-checkbox label {
   font-size: 16px;
   font-weight: 400;
   color: #0e4288;
@@ -140,9 +140,8 @@
     font-size: 28px;
   }
 
-  .create-tiket-checkbox {
+  .create-ticket-checkbox {
     margin-top: 16px;
-    margin-left: 0;
     margin-bottom: 20px;
   }
 }

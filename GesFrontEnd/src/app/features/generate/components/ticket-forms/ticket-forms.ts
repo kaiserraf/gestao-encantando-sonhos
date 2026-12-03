@@ -3,11 +3,7 @@ import { TicketTable } from '../ticket-table/ticket-table';
 import { MealService } from '../../../../core/services/meal.service';
 import { Meal } from '../../../../share/models/meal.model';
 import { Ticket } from '../../../../share/models/ticket.model';
-
-const CURRENCY_FORMATTER = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'BRL',
-});
+import { CURRENCY_FORMATTER } from '../../../../share/utils/currency.utils';
 
 @Component({
   imports: [TicketTable],

@@ -1,4 +1,4 @@
-export interface BuyersModels {
+export interface Buyer {
   id?: number;
   name: string;
   phone: string;
@@ -6,7 +6,7 @@ export interface BuyersModels {
   leadBuyerId?: number | null;
 }
 
-export interface BuyerResponse extends BuyersModels {
+export interface BuyerResponse extends Buyer {
   id: number;
 }
 

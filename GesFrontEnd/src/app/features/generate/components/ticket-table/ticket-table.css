@@ -23,17 +23,17 @@
   padding: 2px 12px 14px 0;
 }
 
-.ticket-table tbody th {
+.ticket-table tbody td {
   font-size: 16px;
   padding: 6px 12px 6px 0;
 }
 
 .ticket-table thead th:nth-child(3),
-.ticket-table tbody th:nth-child(3) {
+.ticket-table tbody td:nth-child(3) {
   text-align: center;
 }
 
-.ticket-table tbody th:last-child {
+.ticket-table tbody td:last-child {
   display: flex;
   align-items: center;
   gap: 8px;

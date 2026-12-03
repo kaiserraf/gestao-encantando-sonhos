@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,7 +7,7 @@ import { Component, Input } from '@angular/core';
   templateUrl: './buttons.html',
 })
 export class Buttons {
-  @Input() label: string = 'botão';
-  @Input() disabled: boolean = false;
-  @Input() type: 'button' | 'submit' = 'button';
+  label = input<string>('botão');
+  disabled = input<boolean>(false);
+  type = input<'button' | 'submit'>('button');
 }

@@ -1,9 +1,10 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { catchError, forkJoin, of } from 'rxjs';
-import { BuyerService } from '../../../../core/services/buyerConnection';
+import { BuyerService } from '../../../../core/services/buyer.service';
 import { EmployeeService } from '../../../../core/services/employee.service';
-import { BuyerListItem, BuyerResponse } from '../../../../share/models/BuyersModel';
+import { BuyerListItem, BuyerResponse } from '../../../../share/models/buyer.model';
 import { Employee } from '../../../../share/models/employee.model';
+import { formatPhone } from '../../../../share/utils/phone.utils';
 
 const MAX_ITEMS_PER_PAGE = 20;
 
@@ -57,7 +58,7 @@ export class BuyerListTable implements OnInit {
         const mappedBuyers: BuyerListItem[] = buyers.map((buyer: BuyerResponse) => ({
           id: buyer.id,
           name: buyer.name,
-          phone: buyer.phone,
+          phone: formatPhone(buyer.phone),
           employeeName: employeeMap.get(buyer.employeeId) ?? `#${buyer.employeeId}`,
           leadBuyerName:
             buyer.leadBuyerId != null

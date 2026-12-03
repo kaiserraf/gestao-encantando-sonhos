@@ -29,7 +29,10 @@ namespace GesApi.src.Controllers {
         [HttpPost("batch")]
         public async Task<IActionResult> CreateNewTicketsBatch([FromBody] List<TicketReq> tickets) {
             if (tickets is null || tickets.Count == 0) {
-                return BadRequest("A lista de ingressos não pode estar vazia.");
+                return StatusCode(
+                    StatusCodes.Status400BadRequest,
+                    "A lista de ingressos não pode estar vazia."
+                );
             }
 
             try {

@@ -1,9 +1,9 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { catchError, forkJoin, of } from 'rxjs';
-import { BuyerService } from '../../../../core/services/buyerConnection';
+import { BuyerService } from '../../../../core/services/buyer.service';
 import { MealService } from '../../../../core/services/meal.service';
 import { TicketService } from '../../../../core/services/ticket.service';
-import { BuyerResponse } from '../../../../share/models/BuyersModel';
+import { BuyerResponse } from '../../../../share/models/buyer.model';
 import { Meal } from '../../../../share/models/meal.model';
 import { TicketListItem, TicketResponse } from '../../../../share/models/ticket.model';
 import { TicketStatus } from '../ticket-status/ticket-status';

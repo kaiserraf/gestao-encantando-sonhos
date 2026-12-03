@@ -1,14 +1,10 @@
 import { Component, model } from '@angular/core';
 import { Buttons } from '../../../../share/components/buttons/buttons';
 import { Ticket } from '../../../../share/models/ticket.model';
+import { CURRENCY_FORMATTER } from '../../../../share/utils/currency.utils';
 
 /** Texto exibido na coluna "Valor" quando nenhum valor é informado. */
 export const TICKET_VALUE_PLACEHOLDER = 'R$XX,XX';
-
-const CURRENCY_FORMATTER = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'BRL',
-});
 
 @Component({
   imports: [Buttons],

@@ -57,5 +57,17 @@ namespace GesApi.src.Services {
                 id: buyer.Id
             );
         }
+
+        public async Task<List<BuyerReqRes>> CreateBuyersBatch(List<BuyerReqRes> buyers) {
+            List<Buyer> buyersList = buyers.Select(buyer => new Buyer(
+                name: buyer.Name,
+                phone: buyer.Phone,
+                employeeId: buyer.EmployeeId,
+                leadBuyerId: buyer.LeadBuyerId
+            )).ToList();
+
+            List<Buyer> data = await _buyerData.CreateBuyerBatch(buyersList);
+            return data.Select(TransformToResponse).ToList();
+        }
     }
 }

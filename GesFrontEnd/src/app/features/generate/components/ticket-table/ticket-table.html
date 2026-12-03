@@ -11,10 +11,10 @@
         <tbody>
             @for (ticket of tickets(); track ticket.mealId) {
                 <tr>
-                    <th>{{ ticket.name }}</th>
-                    <th>{{ displayValue(ticket) }}</th>
-                    <th>{{ ticket.quantity }}</th>
-                    <th>
+                    <td>{{ ticket.name }}</td>
+                    <td>{{ displayValue(ticket) }}</td>
+                    <td>{{ ticket.quantity }}</td>
+                    <td>
                         <app-buttons
                             (click)="addTicket(ticket)"
                             label="+"
@@ -24,7 +24,7 @@
                             [disabled]="ticket.quantity === 0"
                             label="-"
                         ></app-buttons>
-                    </th>
+                    </td>
                 </tr>
             }
         </tbody>

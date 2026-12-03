@@ -1,4 +1,11 @@
 <div class="buyer-phone">
     <p>Telefone</p>
-    <input type="tel" placeholder="(__) _____-____" [value]="value()" (input)="onInput($event)" />
+    <input
+        type="tel"
+        inputmode="numeric"
+        maxlength="16"
+        placeholder="(__) _ ____-____"
+        [value]="formattedValue()"
+        (input)="onInput($event)"
+    />
 </div>
