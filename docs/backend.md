@@ -17,6 +17,8 @@ O backend é uma API REST construída com **.NET 10** (`net10.0`), usando **ASP.
 | `Microsoft.AspNetCore.OpenApi` | `10.0.12` | Suporte OpenAPI no ASP.NET Core |
 
 ### 1.2. Estrutura de pastas
+O código-fonte em `GesApi/src/` é organizado em módulos de domínio (`feijoada`, `estoque`, `financeiro`) e uma área transversal (`shared`), com todas as pastas em minúsculo e mantendo a separação interna por camadas (`controllers`, `services`, `data`, `dtos`):
+
 ```text
 GesApi/
 ├── GesApi.csproj
@@ -30,22 +32,40 @@ GesApi/
 ├── json/
 └── src/
     ├── Program.cs
-    ├── Config/
-    ├── Controllers/
-    ├── DTOs/
-    │   ├── Buyer/
-    │   ├── Employee/
-    │   ├── Meal/
-    │   ├── Ticket/
-    │   └── User/
-    ├── Data/
-    │   ├── DataInterface/
-    │   └── ModelsEFCore/
-    ├── Services/
-    │   └── ServicesInterface/
-    └── Utils/
-        ├── Exceptions/
-        └── UtilsInterfaces/
+    ├── feijoada/
+    │   ├── controllers/
+    │   ├── data/
+    │   │   └── datainterface/
+    │   ├── dtos/
+    │   │   ├── buyer/
+    │   │   ├── meal/
+    │   │   └── ticket/
+    │   └── services/
+    │       └── servicesinterface/
+    ├── estoque/
+    │   ├── controllers/
+    │   ├── data/
+    │   ├── dtos/
+    │   └── services/
+    ├── financeiro/
+    │   ├── controllers/
+    │   ├── data/
+    │   ├── dtos/
+    │   └── services/
+    └── shared/
+        ├── config/
+        ├── controllers/
+        ├── data/
+        │   ├── datainterface/
+        │   └── modelsefcore/
+        ├── dtos/
+        │   ├── employee/
+        │   └── user/
+        ├── services/
+        │   └── servicesinterface/
+        └── utils/
+            ├── exceptions/
+            └── utilsinterfaces/
 ```
 
 ### 1.3. Configuração

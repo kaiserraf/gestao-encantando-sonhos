@@ -36,24 +36,40 @@ Controller -> Service -> Data -> GesContext (EF Core)
 
 | Camada | Pasta | Faz | NEVER |
 |---|---|---|---|
-| Controller | `src/Controllers` | HTTP, binding, exceção → status | regra de negócio; acessar `GesContext` ou `IXxxData` |
-| Service | `src/Services` | regra de negócio, montar entidade, entidade → DTO | devolver entidade EF |
-| Data | `src/Data` | acesso ao banco via `GesContext` | regra de negócio |
-| Models | `src/Data/ModelsEFCore` | entidades e enums | — |
-| DTOs | `src/DTOs/<Dominio>` | `*Req`, `*Res`, `*ReqRes`, `*Filter(s)` | criar DTO fora desta pasta |
-| Utils | `src/Utils` | cripto, JWT, exceções | — |
-| Config | `src/Config` | `GesContext` | — |
+| Controller | `src/<modulo>/controllers` | HTTP, binding, exceção → status | regra de negócio; acessar `GesContext` ou `IXxxData` |
+| Service | `src/<modulo>/services` (`servicesinterface`) | regra de negócio, montar entidade, entidade → DTO | devolver entidade EF |
+| Data | `src/<modulo>/data` (`datainterface`) | acesso ao banco via `GesContext` | regra de negócio |
+| DTOs | `src/<modulo>/dtos/<recurso>` | `*Req`, `*Res`, `*ReqRes`, `*Filter(s)` | criar DTO fora desta pasta |
+| Models | `src/shared/data/modelsefcore` | entidades EF Core e enums | — |
+| Utils | `src/shared/utils` (`exceptions`, `utilsinterfaces`) | cripto, JWT, exceções | — |
+| Config | `src/shared/config` | `GesContext` | — |
 
-```
+Módulos disponíveis em `GesApi/src/` (todas as pastas em **minúsculo**):
+- `feijoada/`: gestão de ingressos, compradores e refeições (`Buyers`, `Meals`, `Tickets`).
+- `estoque/`: módulo de estoque (estrutura pronta em camadas).
+- `financeiro/`: módulo financeiro (estrutura pronta em camadas).
+- `shared/`: recursos transversais (`GesContext`, `modelsefcore`, `UserAuth`, `Employees`, `utils`).
+
+```text
 GesApi/src/
 ├── Program.cs
-├── Config/  Controllers/  DTOs/{Buyer,Employee,Meal,Ticket,User}/
-├── Data/{DataInterface,ModelsEFCore}/
-├── Services/ServicesInterface/
-└── Utils/{Exceptions,UtilsInterfaces}/
+├── feijoada/
+│   ├── controllers/
+│   ├── data/datainterface/
+│   ├── dtos/{buyer,meal,ticket}/
+│   └── services/servicesinterface/
+├── estoque/{controllers,data,dtos,services}/
+├── financeiro/{controllers,data,dtos,services}/
+└── shared/
+    ├── config/
+    ├── controllers/
+    ├── data/{datainterface,modelsefcore}/
+    ├── dtos/{employee,user}/
+    ├── services/servicesinterface/
+    └── utils/{exceptions,utilsinterfaces}/
 ```
 
-Recurso novo MUST gerar: Controller, `IXxxService` + `XxxService`, `IXxxData` + `XxxData`, entidade + `DbSet` em `GesContext`, DTOs em `DTOs/<Dominio>/`, registro DI em `Program.cs`, migration (não aplicada), seção em `docs/backend.md`, exemplo em `json/`.
+Recurso novo MUST gerar (dentro do módulo correspondente, mantendo pastas em minúsculo): Controller, `IXxxService` + `XxxService`, `IXxxData` + `XxxData`, entidade em `shared/data/modelsefcore/` + `DbSet` em `GesContext`, DTOs em `<modulo>/dtos/<recurso>/`, registro DI em `Program.cs`, migration (não aplicada), seção em `docs/backend.md`, exemplo em `json/`.
 
 ## 4. Estilo C#
 
@@ -140,7 +156,7 @@ Mapa exceção → status:
 
 Registro não encontrado em leitura/atualização/exclusão por id MUST lançar `KeyNotFoundException` (modelo correto: `MealService.ReadMealById`).
 
-Exceção customizada nova: pasta `Utils/Exceptions`, 3 construtores (vazio, `message`, `message + inner`), mapeada no controller.
+Exceção customizada nova: pasta `shared/utils/exceptions`, 3 construtores (vazio, `message`, `message + inner`), mapeada no controller.
 
 ## 7. Services
 
@@ -196,7 +212,7 @@ MUST:
 - Transação explícita somente em lote: `BeginTransactionAsync` → `CommitAsync`; no `catch` → `RollbackAsync` + `throw;`.
 - Relação: `.Include(x => x.Relacao)`.
 
-## 9. Entidades (`ModelsEFCore`)
+## 9. Entidades (`shared/data/modelsefcore`)
 
 - Propriedades públicas `{ get; set; }`.
 - Relações por `[ForeignKey(nameof(...))]` + propriedade de navegação. NEVER Fluent API / `OnModelCreating` (padrão atual).
@@ -206,7 +222,7 @@ MUST:
 
 ## 10. DTOs
 
-- MUST ficar em `src/DTOs/<Dominio>/`. NEVER em outro lugar.
+- MUST ficar em `src/<modulo>/dtos/<recurso>/` (ou `src/shared/dtos/<recurso>/` para recursos compartilhados). NEVER em outro lugar.
 - Propriedades `{ get; set; }` em PascalCase (JSON sai camelCase).
 - Filtros: tipos nullable (`bool?`, `long?`, `DateTime?`); comentar intervalos (`// data da compra maior ou igual que`).
 - DTO de resposta: construtor vazio + construtor com parâmetros.
@@ -260,7 +276,7 @@ As pendências de `DESENV_RULES.md` (seção 3) continuam valendo. Adicionais en
 
 **Namespaces e nomes**
 1. `UserAuthController` está em `gesApi.src.Controller` (singular); os demais em `GesApi.src.Controllers`.
-2. `BuyerReqRes` fica em `DTOs/Buyer/` mas declara `namespace GesApi.src.DTOs.Employee`.
+2. `BuyerReqRes` fica em `feijoada/dtos/buyer/` mas declara `namespace GesApi.src.DTOs.Employee`.
 3. `TicketReq`, `TicketRes` e DTOs de `User` declaram `gesApi.src.DTOs`; `TicketFilters` usa `GesApi.src.DTOs.Ticket`.
 4. `UserAuthData` está em `gesApi.src.Data.DataInterfaces` (plural); as outras classes Data em `GesApi.src.Data`.
 5. `ITicketsData` (plural) vs `ITicketService` (singular).
@@ -293,6 +309,6 @@ As pendências de `DESENV_RULES.md` (seção 3) continuam valendo. Adicionais en
 - [ ] Todo método de escrita chama `SaveChangesAsync`
 - [ ] Datas em UTC; filtros de data com `SpecifyKind(..., Utc)`
 - [ ] Migration criada se o modelo mudou (e **não aplicada**)
-- [ ] DTO novo em `src/DTOs/<Dominio>/` + interface espelho no frontend (`share/models`)
+- [ ] DTO novo em `src/<modulo>/dtos/<recurso>/` (ou `src/shared/dtos/<recurso>/`) + interface espelho no frontend (`share/models`)
 - [ ] `docs/backend.md`, `json/` e `appsettings.Example.json` atualizados quando aplicável
 - [ ] Nada fora do escopo alterado; nenhum pacote novo; sem apagar arquivos/pastas/branches e sem commit/push/PR sem autorização

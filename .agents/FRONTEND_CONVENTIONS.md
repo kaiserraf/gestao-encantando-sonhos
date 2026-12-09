@@ -153,7 +153,7 @@ export class MealService {
 - Nomes: `get<X>()`, `get<X>ById(id)`, `post<X>()` / `create<X>()`, `create<X>Batch()`.
 - Serviço NEVER faz `subscribe`; o componente faz.
 - NEVER setar `Authorization` manualmente: o `authInterceptor` injeta `Bearer` lendo `access_token` (ou `token`) do `localStorage`.
-- Model MUST espelhar o DTO do backend (`GesApi/src/DTOs`). Backend mudou DTO → atualizar o model.
+- Model MUST espelhar o DTO do backend (`GesApi/src/<modulo>/dtos` ou `GesApi/src/shared/dtos`). Backend mudou DTO → atualizar o model.
 
 ## 8. Models (`share/models/`)
 
