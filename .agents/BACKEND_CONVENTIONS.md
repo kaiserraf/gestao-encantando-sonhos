@@ -256,7 +256,7 @@ Regras de negócio (validar no **Service**):
 
 ## 14. Pendências conhecidas — NÃO corrigir, apenas avisar
 
-As pendências de `DESENV_RULES.md` (seção 10) continuam valendo. Adicionais encontradas no código:
+As pendências de `DESENV_RULES.md` (seção 3) continuam valendo. Adicionais encontradas no código:
 
 **Namespaces e nomes**
 1. `UserAuthController` está em `gesApi.src.Controller` (singular); os demais em `GesApi.src.Controllers`.
@@ -295,4 +295,4 @@ As pendências de `DESENV_RULES.md` (seção 10) continuam valendo. Adicionais e
 - [ ] Migration criada se o modelo mudou (e **não aplicada**)
 - [ ] DTO novo em `src/DTOs/<Dominio>/` + interface espelho no frontend (`share/models`)
 - [ ] `docs/backend.md`, `json/` e `appsettings.Example.json` atualizados quando aplicável
-- [ ] Nada fora do escopo alterado; nenhum pacote novo; sem commit/push sem autorização
+- [ ] Nada fora do escopo alterado; nenhum pacote novo; sem apagar arquivos/pastas/branches e sem commit/push/PR sem autorização
