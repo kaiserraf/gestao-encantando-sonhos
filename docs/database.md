@@ -71,8 +71,16 @@ Schema do banco de dados completo aqui
 | unitExibe | Varchar | como o usuário vai ver (KG, UN, L, ml) | Não | Não |
 | conversionFactor | float | quanto vale 1 unidade fisica | Não |  Não |
 | quantity | float | quantidade disponivel no estoque | Não | Não |
-| buyValue | float | valor de compra | Não | Não |
 | saleValue | float | valor de venda | Não | Não |
+
+#### Donation
+| Campo | Tipos | Descrição | Nulo | PK |
+|---|---|---|---|---|
+| Id | bigint | Identificador | Não | Sim |
+| productId | bigint | Identificador do produto | Não | Não |
+| donationDate | DateTime | Data em que foi realizada a doação/compra | Não | Não |
+| buyValue | float | Valor da compra (R$00.00 para doações) | Não | Não | 
+
 ### Tabelas de Log
 
 #### ProductMoves

@@ -22,7 +22,7 @@ Leia este arquivo inteiro antes de alterar código.
 
 ## 2. Convenções específicas (Backend e Frontend)
 Antes de implementar ou alterar qualquer funcionalidade, consulte o guia correspondente:
-- **Backend (`GesApi/`)**: leia [`BACKEND_CONVENTIONS.md`](BACKEND_CONVENTIONS.md) — contém arquitetura modular em camadas (`feijoada`, `estoque`, `financeiro`, `shared`), estilo C#, tratamento de erros, banco de dados e migrations, segurança/autenticação, regras de negócio, localização de DTOs (`src/<modulo>/dtos/<recurso>/`), restrições e checklist de pronto.
+- **Backend (`GesApi/`)**: leia [`BACKEND_CONVENTIONS.md`](BACKEND_CONVENTIONS.md) — contém arquitetura modular em camadas (`benefitLunch`, `inventory`, `finance`, `shared`), estilo C#, tratamento de erros, banco de dados e migrations, segurança/autenticação, regras de negócio, localização de DTOs (`src/<modulo>/dtos/<recurso>/`), restrições e checklist de pronto.
 - **Frontend (`GesFrontEnd/`)**: leia [`FRONTEND_CONVENTIONS.md`](FRONTEND_CONVENTIONS.md) — contém estrutura de pastas, nomenclatura, padrões de componentes/signals, templates, serviços HTTP, localização de models (`src/app/share/models/`), CSS, segurança e checklist de pronto.
 
 Sempre que houver comunicação entre API e Angular, os DTOs do backend e as interfaces em `GesFrontEnd/src/app/share/models` devem permanecer espelhados.

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using gesApi.src.Config;
+using gesApi.src.shared.config;
 
 #nullable disable
 
@@ -22,7 +22,7 @@ namespace GesApi.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.Buyer", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Buyer", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -51,7 +51,23 @@ namespace GesApi.Migrations
                     b.ToTable("Buyers");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.Employee", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Categories", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Employee", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -84,7 +100,7 @@ namespace GesApi.Migrations
                     b.ToTable("Employees");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.Meal", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Meal", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -106,7 +122,44 @@ namespace GesApi.Migrations
                     b.ToTable("Meals");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.ProfileTypes", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Products", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<float>("BuyValue")
+                        .HasColumnType("real");
+
+                    b.PrimitiveCollection<string[]>("Categories")
+                        .HasColumnType("text[]");
+
+                    b.Property<float>("ConversionFactor")
+                        .HasColumnType("real");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<float>("SaleValue")
+                        .HasColumnType("real");
+
+                    b.Property<string>("UnitExibe")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UnitType")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.ProfileTypes", b =>
                 {
                     b.Property<int>("Id")
                         .HasColumnType("integer");
@@ -119,7 +172,7 @@ namespace GesApi.Migrations
                     b.ToTable("ProfileTypes");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.RefreshTokens", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.RefreshTokens", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -146,7 +199,7 @@ namespace GesApi.Migrations
                     b.ToTable("RefreshTokens");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.Ticket", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Ticket", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -178,15 +231,15 @@ namespace GesApi.Migrations
                     b.ToTable("Tickets");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.Buyer", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Buyer", b =>
                 {
-                    b.HasOne("gesApi.src.Data.ModelsEFCore.Employee", "Employee")
+                    b.HasOne("gesApi.src.shared.data.modelsEFCore.Employee", "Employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("gesApi.src.Data.ModelsEFCore.Buyer", "LeadBuyer")
+                    b.HasOne("gesApi.src.shared.data.modelsEFCore.Buyer", "LeadBuyer")
                         .WithMany()
                         .HasForeignKey("LeadBuyerId");
 
@@ -195,9 +248,9 @@ namespace GesApi.Migrations
                     b.Navigation("LeadBuyer");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.Employee", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Employee", b =>
                 {
-                    b.HasOne("gesApi.src.Data.ModelsEFCore.ProfileTypes", "ProfileTypes")
+                    b.HasOne("gesApi.src.shared.data.modelsEFCore.ProfileTypes", "ProfileTypes")
                         .WithMany()
                         .HasForeignKey("ProfileTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -206,9 +259,9 @@ namespace GesApi.Migrations
                     b.Navigation("ProfileTypes");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.RefreshTokens", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.RefreshTokens", b =>
                 {
-                    b.HasOne("gesApi.src.Data.ModelsEFCore.Employee", "Employee")
+                    b.HasOne("gesApi.src.shared.data.modelsEFCore.Employee", "Employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -217,15 +270,15 @@ namespace GesApi.Migrations
                     b.Navigation("Employee");
                 });
 
-            modelBuilder.Entity("gesApi.src.Data.ModelsEFCore.Ticket", b =>
+            modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Ticket", b =>
                 {
-                    b.HasOne("gesApi.src.Data.ModelsEFCore.Buyer", "Buyer")
+                    b.HasOne("gesApi.src.shared.data.modelsEFCore.Buyer", "Buyer")
                         .WithMany()
                         .HasForeignKey("BuyerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("gesApi.src.Data.ModelsEFCore.Meal", "Meal")
+                    b.HasOne("gesApi.src.shared.data.modelsEFCore.Meal", "Meal")
                         .WithMany()
                         .HasForeignKey("MealId")
                         .OnDelete(DeleteBehavior.Cascade)

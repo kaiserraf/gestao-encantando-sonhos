@@ -37,44 +37,44 @@ Controller -> Service -> Data -> GesContext (EF Core)
 | Camada | Pasta | Faz | NEVER |
 |---|---|---|---|
 | Controller | `src/<modulo>/controllers` | HTTP, binding, exceção → status | regra de negócio; acessar `GesContext` ou `IXxxData` |
-| Service | `src/<modulo>/services` (`servicesinterface`) | regra de negócio, montar entidade, entidade → DTO | devolver entidade EF |
-| Data | `src/<modulo>/data` (`datainterface`) | acesso ao banco via `GesContext` | regra de negócio |
+| Service | `src/<modulo>/services` (`servicesInterface`) | regra de negócio, montar entidade, entidade → DTO | devolver entidade EF |
+| Data | `src/<modulo>/data` (`dataInterface`) | acesso ao banco via `GesContext` | regra de negócio |
 | DTOs | `src/<modulo>/dtos/<recurso>` | `*Req`, `*Res`, `*ReqRes`, `*Filter(s)` | criar DTO fora desta pasta |
-| Models | `src/shared/data/modelsefcore` | entidades EF Core e enums | — |
-| Utils | `src/shared/utils` (`exceptions`, `utilsinterfaces`) | cripto, JWT, exceções | — |
+| Models | `src/shared/data/modelsEFCore` | entidades EF Core e enums | — |
+| Utils | `src/shared/utils` (`exceptions`, `utilsInterfaces`) | cripto, JWT, exceções | — |
 | Config | `src/shared/config` | `GesContext` | — |
 
-Módulos disponíveis em `GesApi/src/` (todas as pastas em **minúsculo**):
-- `feijoada/`: gestão de ingressos, compradores e refeições (`Buyers`, `Meals`, `Tickets`).
-- `estoque/`: módulo de estoque (estrutura pronta em camadas).
-- `financeiro/`: módulo financeiro (estrutura pronta em camadas).
+Módulos disponíveis em `GesApi/src/`:
+- `benefitLunch/`: gestão de ingressos, compradores e refeições (`Buyers`, `Meals`, `Tickets`).
+- `inventory/`: módulo de estoque (estrutura pronta em camadas).
+- `finance/`: módulo financeiro (estrutura pronta em camadas).
 - `shared/`: recursos transversais (`GesContext`, `modelsefcore`, `UserAuth`, `Employees`, `utils`).
 
 ```text
 GesApi/src/
-├── Program.cs
-├── feijoada/
+├── program.cs
+├── benefitLunch/
 │   ├── controllers/
-│   ├── data/datainterface/
+│   ├── data/dataInterface/
 │   ├── dtos/{buyer,meal,ticket}/
-│   └── services/servicesinterface/
-├── estoque/{controllers,data,dtos,services}/
-├── financeiro/{controllers,data,dtos,services}/
+│   └── services/servicesInterface/
+├── inventory/{controllers,data,dtos,services}/
+├── finance/{controllers,data,dtos,services}/
 └── shared/
     ├── config/
     ├── controllers/
-    ├── data/{datainterface,modelsefcore}/
+    ├── data/{dataInterface,modelsEFCore}/
     ├── dtos/{employee,user}/
-    ├── services/servicesinterface/
-    └── utils/{exceptions,utilsinterfaces}/
+    ├── services/servicesInterface/
+    └── utils/{exceptions,utilsInterfaces}/
 ```
 
-Recurso novo MUST gerar (dentro do módulo correspondente, mantendo pastas em minúsculo): Controller, `IXxxService` + `XxxService`, `IXxxData` + `XxxData`, entidade em `shared/data/modelsefcore/` + `DbSet` em `GesContext`, DTOs em `<modulo>/dtos/<recurso>/`, registro DI em `Program.cs`, migration (não aplicada), seção em `docs/backend.md`, exemplo em `json/`.
+Recurso novo MUST gerar (dentro do módulo correspondente): Controller, `IXxxService` + `XxxService`, `IXxxData` + `XxxData`, entidade em `shared/data/modelsefcore/` + `DbSet` em `GesContext`, DTOs em `<modulo>/dtos/<recurso>/`, registro DI em `Program.cs`, migration (não aplicada), seção em `docs/backend.md`, exemplo em `json/`.
 
 ## 4. Estilo C#
 
 - Chaves na **mesma linha** (`public class X {`, `if (...) {`), inclusive em `namespace X {`. `.editorconfig`: `csharp_new_line_before_open_brace = none`.
-- 4 espaços. Namespace com chaves (NEVER file-scoped). Um tipo por arquivo; nome do arquivo = nome do tipo.
+- Nomes de pastas, arquivos `.cs` e `namespace`/`using` em **camelCase** seguindo o caminho das pastas (`gesApi.src.<modulo>.<camada>`). Um tipo por arquivo.
 - DI por construtor + campo `private readonly _camelCase`. NEVER primary constructor.
 - Métodos assíncronos: `async Task<T>` + `await`. NEVER sufixo `Async` no nome.
 - Preferir `bool` (existe `Boolean` em código legado; não replicar).
@@ -276,7 +276,7 @@ As pendências de `DESENV_RULES.md` (seção 3) continuam valendo. Adicionais en
 
 **Namespaces e nomes**
 1. `UserAuthController` está em `gesApi.src.Controller` (singular); os demais em `GesApi.src.Controllers`.
-2. `BuyerReqRes` fica em `feijoada/dtos/buyer/` mas declara `namespace GesApi.src.DTOs.Employee`.
+2. `BuyerReqRes` fica em `benefitLunch/dtos/buyer/` mas declara `namespace GesApi.src.DTOs.Employee`.
 3. `TicketReq`, `TicketRes` e DTOs de `User` declaram `gesApi.src.DTOs`; `TicketFilters` usa `GesApi.src.DTOs.Ticket`.
 4. `UserAuthData` está em `gesApi.src.Data.DataInterfaces` (plural); as outras classes Data em `GesApi.src.Data`.
 5. `ITicketsData` (plural) vs `ITicketService` (singular).
