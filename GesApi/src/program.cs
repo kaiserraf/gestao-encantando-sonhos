@@ -13,6 +13,10 @@ using gesApi.src.benefitLunch.data.dataInterface;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
  using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using GesApi.src.inventory.data.dataInterface;
+using GesApi.src.inventory.data;
+using GesApi.src.inventory.services.servicesInterface;
+using GesApi.src.inventory.services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,6 +37,13 @@ builder.Services.AddScoped<ITicketService, TicketService>();
 builder.Services.AddScoped<IBuyerService, BuyerService>();
 builder.Services.AddScoped<IMealService, MealService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+
+// inventario data
+builder.Services.AddScoped<ICategoryData, CategoryData>();
+
+// inventario service
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+
 
 // utils
 builder.Services.AddScoped<IAuthenticateUser, AuthenticateUser>();

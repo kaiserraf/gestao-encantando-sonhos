@@ -22,6 +22,30 @@ namespace GesApi.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.Donation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<float>("BuyValue")
+                        .HasColumnType("real");
+
+                    b.Property<DateTime>("DonationDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("ProductId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Donations");
+                });
+
             modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Buyer", b =>
                 {
                     b.Property<long>("Id")
@@ -130,9 +154,6 @@ namespace GesApi.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<float>("BuyValue")
-                        .HasColumnType("real");
-
                     b.PrimitiveCollection<string[]>("Categories")
                         .HasColumnType("text[]");
 
@@ -229,6 +250,17 @@ namespace GesApi.Migrations
                     b.HasIndex("MealId");
 
                     b.ToTable("Tickets");
+                });
+
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.Donation", b =>
+                {
+                    b.HasOne("gesApi.src.shared.data.modelsEFCore.Products", "Products")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Buyer", b =>

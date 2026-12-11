@@ -1,4 +1,5 @@
 using gesApi.src.shared.data.modelsEFCore;
+using GesApi.src.shared.data.modelsEFCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace gesApi.src.shared.config {
@@ -13,5 +14,6 @@ namespace gesApi.src.shared.config {
         public DbSet<Ticket> Tickets { get; set; }
         public DbSet<Products> Products { get; set; }
         public DbSet<Categories> Categories { get; set; }
+        public DbSet<Donation> Donations { get; set; }
     }
 }

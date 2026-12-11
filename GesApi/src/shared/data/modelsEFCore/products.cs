@@ -7,14 +7,6 @@ namespace gesApi.src.shared.data.modelsEFCore {
         public string UnitExibe { get; set; }
         public float ConversionFactor { get; set; }
         public int Quantity { get; set; }
-        public float BuyValue { get; set; }
         public float SaleValue { get; set; }
     }
 }
-
-/// CATEGORIAS DE PRODUTOS
-/// - Bebidas
-/// - Não pereciveis
-/// - Sobremesas
-/// - Doces 
-/// - Alcoolicos

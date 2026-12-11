@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-
-namespace gesApi.src.inventory.dtos {
+namespace gesApi.src.inventory.dtos.product {
     public class productReq {
         public string Name { get; set; }
         public string[] Categories { get; set; }

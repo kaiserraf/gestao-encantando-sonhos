@@ -1,10 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using gesApi.src.shared.data.modelsEFCore;
 
 namespace GesApi.src.inventory.data.dataInterface {
     public interface ICategoryData {
-
+        public Task<List<Categories>> ListAllCategoriesData();
     }
 }
