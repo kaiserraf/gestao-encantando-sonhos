@@ -26,19 +26,3 @@ Antes de implementar ou alterar qualquer funcionalidade, consulte o guia corresp
 - **Frontend (`GesFrontEnd/`)**: leia [`FRONTEND_CONVENTIONS.md`](FRONTEND_CONVENTIONS.md) — contém estrutura de pastas, nomenclatura, padrões de componentes/signals, templates, serviços HTTP, localização de models (`src/app/share/models/`), CSS, segurança e checklist de pronto.
 
 Sempre que houver comunicação entre API e Angular, os DTOs do backend e as interfaces em `GesFrontEnd/src/app/share/models` devem permanecer espelhados.
-
-## 3. Pendências conhecidas (avisar, NÃO corrigir sem eu pedir)
-Problemas já identificados no código atual:
-
-1. `TicketService.ClearedTicketById` ignora o parâmetro `cleared` e sempre grava `true`; também não impede dar baixa duas vezes (regra 5).
-2. `ReadTicketById` e `ReadBuyerById` não lançam `KeyNotFoundException` quando não acham o registro -> `NullReferenceException` (500) em vez de 404.
-3. `BuyerData.UpdateBuyerById` não chama `SaveChangesAsync` (nada é persistido) e não trata id inexistente; a rota é `POST` no código e `PATCH` na documentação.
-4. `UserAuthController` lê o refresh token do cookie `refreshCookie`, mas o Login/Refresh só devolvem o token no body (o cookie nunca é setado).
-5. Nenhum controller usa `[Authorize]`; `Register` está aberto (regra 1 exige Admin). Tickets/Buyers sem controle por perfil.
-6. `Cpf` e `Phone` de `Employee` estão documentados como `Unique`, mas não há índice único nas migrations. Também não há validação de formato de CPF.
-7. `RegisterService` aceita qualquer `ProfileTypeId` (inclusive Admin) vindo do cliente.
-8. Colunas ficaram `nullable` desde a `SegundaMigration` (`Name`, `Cpf`, `PasswordHash`...), divergindo do `docs/backend.md` ("Not Null").
-9. `databaseHelper.md`: "marmita completa" no SQL custa `39.00`, mas a lista diz `R$39,90`.
-10. `Logout` pode capturar `RefreshTokenNotFindException`, mas o Service nunca a lança (retorna `false`).
-11. Rotas `/Filter` aparecem sem o prefixo do controller em `docs/backend.md` (deveria ser `/Tickets/Filter` e `/Buyers/Filter`).
-12. `onDelete: Cascade` em `Employee -> ProfileTypes` e `Ticket -> Buyer/Meal`: excluir comprador/refeição apaga tickets.
