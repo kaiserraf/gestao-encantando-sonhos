@@ -14,5 +14,13 @@ namespace GesApi.src.shared.data.modelsEFCore {
 
         [ForeignKey(nameof(ProductId))]
         public Products Products { get; set; }
+
+        public Donation() { }
+
+        public Donation(long productId, DateTime donationDate, float buyValue) {
+            ProductId = productId;
+            DonationDate = donationDate;
+            BuyValue = buyValue;
+        }
     }
 }

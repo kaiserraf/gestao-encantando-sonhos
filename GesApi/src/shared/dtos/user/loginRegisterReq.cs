@@ -7,6 +7,16 @@ namespace gesApi.src.shared.dtos.user {
         public string Phone { get; set; }
         public string Password { get; set; }
         public ProfileTypeEnum ProfileTypeId { get; set; }
+
+        public LoginRegisterReq() { }
+
+        public LoginRegisterReq(string name, string cpf, string phone, string password, ProfileTypeEnum profileTypeId) {
+            Name = name;
+            Cpf = cpf;
+            Phone = phone;
+            Password = password;
+            ProfileTypeId = profileTypeId;
+        }
     }
 }
 

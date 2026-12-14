@@ -3,6 +3,13 @@ namespace gesApi.src.shared.data.modelsEFCore {
     public class ProfileTypes {
         public ProfileTypeEnum Id { get; set; }
         public string FunctionName { get; set; }
+
+        public ProfileTypes() { }
+
+        public ProfileTypes(ProfileTypeEnum id, string functionName) {
+            Id = id;
+            FunctionName = functionName;
+        }
     }
 }
 

@@ -50,11 +50,15 @@ namespace gesApi.src.benefitLunch.data {
 
         public async Task<Buyer> UpdateBuyerById(BuyerFilter buyer, long id) {
             Buyer dataBuyer = await _context.Buyers.FindAsync(id);
+
+            if(dataBuyer is null) throw new KeyNotFoundException();
             
             if(buyer.Name is not null) dataBuyer.Name = buyer.Name;
             if(buyer.EmployeeId.HasValue) dataBuyer.EmployeeId = buyer.EmployeeId.Value;
             if(buyer.LeadBuyerId.HasValue) dataBuyer.LeadBuyerId = buyer.LeadBuyerId.Value;
             if(buyer.Phone is not null) dataBuyer.Phone = buyer.Phone;
+
+            await _context.SaveChangesAsync();
 
             return dataBuyer;            
         }

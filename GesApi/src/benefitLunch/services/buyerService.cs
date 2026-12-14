@@ -21,11 +21,11 @@ namespace gesApi.src.benefitLunch.services {
                 employeeId: buyer.EmployeeId,
                 leadBuyerId: buyer.LeadBuyerId
             ); 
-            Buyer data = await _buyerData.CreateBuyer(b);
-            return TransformToResponse(data);
+            await _buyerData.CreateBuyer(b);
+            return TransformToResponse(b);
         }
 
-        public async Task<Boolean> DeleteBuyerById(long id) {
+        public async Task<bool> DeleteBuyerById(long id) {
             return await _buyerData.DeleteBuyerById(id);
         }
 
@@ -49,17 +49,6 @@ namespace gesApi.src.benefitLunch.services {
             return TransformToResponse(data);
         }
 
-
-        public static BuyerReqRes TransformToResponse(Buyer buyer) {
-            return new BuyerReqRes(
-                name: buyer.Name,
-                phone: buyer.Phone,
-                employeeId: buyer.EmployeeId,
-                leadBuyerId: buyer.LeadBuyerId,
-                id: buyer.Id
-            );
-        }
-
         public async Task<List<BuyerReqRes>> CreateBuyersBatch(List<BuyerReqRes> buyers) {
             List<Buyer> buyersList = buyers.Select(buyer => new Buyer(
                 name: buyer.Name,
@@ -70,6 +59,16 @@ namespace gesApi.src.benefitLunch.services {
 
             List<Buyer> data = await _buyerData.CreateBuyerBatch(buyersList);
             return data.Select(TransformToResponse).ToList();
+        }
+
+        public static BuyerReqRes TransformToResponse(Buyer buyer) {
+            return new BuyerReqRes(
+                name: buyer.Name,
+                phone: buyer.Phone,
+                employeeId: buyer.EmployeeId,
+                leadBuyerId: buyer.LeadBuyerId,
+                id: buyer.Id
+            );
         }
     }
 }
