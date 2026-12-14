@@ -17,9 +17,9 @@ namespace gesApi.src.inventory.controllers {
         }
 
         [HttpGet("")]
-        public async Task<IActionResult> GetAllCategories() {
+        public async Task<IActionResult> ReadAllCategories() {
             try {
-                List<Categories> res = await _categoryService.ListAllCategoriesService();
+                List<Categories> res = await _categoryService.ReadAllCategories();
                 return Ok(res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {

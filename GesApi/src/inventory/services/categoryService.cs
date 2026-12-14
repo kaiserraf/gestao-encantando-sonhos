@@ -9,8 +9,8 @@ namespace GesApi.src.inventory.services {
             _categoryData = categoryData;
         }
 
-        public async Task<List<Categories>> ListAllCategoriesService() {
-            return await _categoryData.ListAllCategoriesData();
+        public async Task<List<Categories>> ReadAllCategories() {
+            return await _categoryData.ReadAllCategories();
         }
     }
 }

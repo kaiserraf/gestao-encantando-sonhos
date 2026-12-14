@@ -11,7 +11,7 @@ namespace GesApi.src.inventory.services {
             _inventoryData = inventoryData;
         }
 
-        public async Task<productRes> CreateNewProduct(productReq product) {
+        public async Task<productRes> CreateProduct(productReq product) {
             Products p = new Products(
                 name: product.Name,
                 categories: product.Categories,
@@ -22,7 +22,7 @@ namespace GesApi.src.inventory.services {
                 saleValue: product.SaleValue,
                 createDate: DateTime.UtcNow
             );
-            await _inventoryData.CreateNewProduct(p);
+            await _inventoryData.CreateProduct(p);
             return TransformToResponse(p);
         }
 
@@ -30,13 +30,13 @@ namespace GesApi.src.inventory.services {
             return await _inventoryData.DeleteProductById(id);
         }
 
-        public async Task<List<productRes>> ListAllProducts() {
-            List<Products> data = await _inventoryData.ListAllProducts();
+        public async Task<List<productRes>> ReadAllProducts() {
+            List<Products> data = await _inventoryData.ReadAllProducts();
             return data.Select(TransformToResponse).ToList();
         }
 
-        public async Task<productRes> ListProductById(long id) {
-            Products data = await _inventoryData.ListProductById(id);
+        public async Task<productRes> ReadProductById(long id) {
+            Products data = await _inventoryData.ReadProductById(id);
             return TransformToResponse(data); 
         }
 

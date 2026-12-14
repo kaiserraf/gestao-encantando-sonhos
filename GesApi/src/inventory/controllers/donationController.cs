@@ -14,12 +14,12 @@ namespace GesApi.src.inventory.controllers {
         }
 
         [HttpGet("")]
-        public async Task<IActionResult> ListAllDonations() {
+        public async Task<IActionResult> ReadAllDonations() {
             return null;            
         }
 
         [HttpGet("{id:long}")]
-        public async Task<IActionResult> ListDonationById() {
+        public async Task<IActionResult> ReadDonationById() {
             return null;
         }
     }

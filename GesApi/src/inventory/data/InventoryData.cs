@@ -11,7 +11,7 @@ namespace GesApi.src.inventory.data {
             _context = context;
         }
 
-        public async Task<Products> CreateNewProduct(Products product) {
+        public async Task<Products> CreateProduct(Products product) {
             await _context.Products.AddAsync(product);
             await _context.SaveChangesAsync();
             return product;
@@ -25,11 +25,11 @@ namespace GesApi.src.inventory.data {
             return true;
         }
 
-        public async Task<List<Products>> ListAllProducts() {
+        public async Task<List<Products>> ReadAllProducts() {
             return await _context.Products.ToListAsync();
         }
 
-        public async Task<Products> ListProductById(long id) {
+        public async Task<Products> ReadProductById(long id) {
             return await _context.Products
                 .Where(p => p.Id == id)
                 .FirstOrDefaultAsync();

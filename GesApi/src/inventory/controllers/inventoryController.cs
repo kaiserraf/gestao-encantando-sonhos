@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using gesApi.src.inventory.dtos.product;
 using GesApi.src.inventory.dtos.product;
 using GesApi.src.inventory.services.servicesInterface;
@@ -20,7 +16,7 @@ namespace gesApi.src.inventory.controllers {
         [HttpPost("")]
         public async Task<IActionResult> CreateNewProduct([FromBody] productReq products) {
             try {
-                productRes res = await _inventoryService.CreateNewProduct(products);
+                productRes res = await _inventoryService.CreateProduct(products);
                 return Created("", res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
@@ -29,9 +25,9 @@ namespace gesApi.src.inventory.controllers {
         }
 
         [HttpGet("")]
-        public async Task<IActionResult> ListAllProducts() {
+        public async Task<IActionResult> ReadAllProducts() {
             try {
-                List<productRes> res = await _inventoryService.ListAllProducts();
+                List<productRes> res = await _inventoryService.ReadAllProducts();
                 return Ok(res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
@@ -40,9 +36,9 @@ namespace gesApi.src.inventory.controllers {
         }
 
         [HttpGet("{id:long}")]
-        public async Task<IActionResult> ListProductById([FromRoute] long id) {
+        public async Task<IActionResult> ReadProductById([FromRoute] long id) {
             try {
-                productRes res = await _inventoryService.ListProductById(id);
+                productRes res = await _inventoryService.ReadProductById(id);
                 return Ok(res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
@@ -54,7 +50,7 @@ namespace gesApi.src.inventory.controllers {
         }
 
         [HttpPost("{id:long}")]
-        public async Task<IActionResult> UpdateQuantityById([FromBody] ProductFilter product, [FromRoute] long id) {
+        public async Task<IActionResult> UpdateProductById([FromBody] ProductFilter product, [FromRoute] long id) {
             try {
                 productRes res = await _inventoryService.UpdateProductById(id, product);
                 return Ok(res);
