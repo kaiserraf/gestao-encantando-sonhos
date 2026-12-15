@@ -40,10 +40,13 @@ builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
 // inventario data
 builder.Services.AddScoped<ICategoryData, CategoryData>();
+builder.Services.AddScoped<IInventoryData, InventoryData>();
+builder.Services.AddScoped<IDonationData, DonationData>();
 
 // inventario service
 builder.Services.AddScoped<ICategoryService, CategoryService>();
-
+builder.Services.AddScoped<IInventoryService, InventoryService>();
+builder.Services.AddScoped<IDonationService, DonationService>();
 
 // utils
 builder.Services.AddScoped<IAuthenticateUser, AuthenticateUser>();
