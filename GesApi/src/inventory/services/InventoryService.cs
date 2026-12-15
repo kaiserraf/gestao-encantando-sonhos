@@ -1,5 +1,6 @@
 using gesApi.src.inventory.dtos.product;
 using gesApi.src.shared.data.modelsEFCore;
+using gesApi.src.shared.utils.exceptions;
 using GesApi.src.inventory.data.dataInterface;
 using GesApi.src.inventory.dtos.product;
 using GesApi.src.inventory.services.servicesInterface;
@@ -12,6 +13,14 @@ namespace GesApi.src.inventory.services {
         }
 
         public async Task<productRes> CreateProduct(productReq product) {
+            // saleValue só não pode negativo, ele não precisa ter valor
+            if (product.SaleValue < 0) {
+                throw new ValueOutOfRangeException("VALOR DE VENDA NÃO PODE SER NEGATIVO");
+            }
+            if (product.ConversionFactor < 0) {
+                throw new ValueOutOfRangeException("VALOR DE CONVERSÃO NÃO PODE SER NEGATIVO");
+            }
+
             Products p = new Products(
                 name: product.Name,
                 categories: product.Categories,
@@ -37,7 +46,8 @@ namespace GesApi.src.inventory.services {
 
         public async Task<productRes> ReadProductById(long id) {
             Products data = await _inventoryData.ReadProductById(id);
-            return TransformToResponse(data); 
+            if (data is null) throw new KeyNotFoundException("PRODUTO NÃO ENCONTRADO");
+            return TransformToResponse(data);
         }
 
         public async Task<productRes> UpdateProductById(long id, ProductFilter product) {
@@ -47,6 +57,7 @@ namespace GesApi.src.inventory.services {
 
         public static productRes TransformToResponse(Products product) {
             return new productRes(
+                id: product.Id,
                 name: product.Name,
                 unitType: product.UnitType,
                 quantity: product.Quantity,

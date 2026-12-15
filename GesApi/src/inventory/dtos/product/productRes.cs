@@ -1,5 +1,6 @@
 namespace GesApi.src.inventory.dtos.product {
     public class productRes {
+        public long Id { get; set; }
         public string Name { get; set; }
         public string UnitType { get; set; }
         public int Quantity { get; set; }
@@ -7,7 +8,8 @@ namespace GesApi.src.inventory.dtos.product {
 
         public productRes() { }
 
-        public productRes(string name, string unitType, int quantity, float saleValue) {
+        public productRes(long id, string name, string unitType, int quantity, float saleValue) {
+            Id = id;
             Name = name;
             UnitType = unitType;
             Quantity = quantity;

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using gesApi.src.inventory.dtos.product;
 using GesApi.src.inventory.dtos.product;
 using GesApi.src.inventory.services.servicesInterface;
@@ -41,11 +42,11 @@ namespace gesApi.src.inventory.controllers {
                 productRes res = await _inventoryService.ReadProductById(id);
                 return Ok(res);
             }
-            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
-                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
-            }
             catch (KeyNotFoundException knfe) {
                 return StatusCode(StatusCodes.Status404NotFound, knfe.Message);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
             }
         }
 
