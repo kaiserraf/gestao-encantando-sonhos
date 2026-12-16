@@ -11,7 +11,7 @@ const MAX_ITEMS_PER_PAGE = 20;
 @Component({
   imports: [],
   selector: 'app-buyer-list-table',
-  styleUrl: './buyer-list-table.css',
+  styleUrl: '../list-table.css',
   templateUrl: './buyer-list-table.html',
 })
 export class BuyerListTable implements OnInit {

@@ -19,7 +19,7 @@ const DATE_FORMATTER = new Intl.DateTimeFormat('pt-BR', {
 @Component({
   imports: [TicketStatus, Buttons],
   selector: 'app-ticket-list-table',
-  styleUrl: './ticket-list-table.css',
+  styleUrl: '../list-table.css',
   templateUrl: './ticket-list-table.html',
 })
 export class TicketListTable implements OnInit {
