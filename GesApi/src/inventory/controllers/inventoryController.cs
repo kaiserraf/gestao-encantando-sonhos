@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using gesApi.src.inventory.dtos.product;
+using gesApi.src.shared.utils.exceptions;
 using GesApi.src.inventory.dtos.product;
 using GesApi.src.inventory.services.servicesInterface;
 using Microsoft.AspNetCore.Mvc;
@@ -19,6 +20,9 @@ namespace gesApi.src.inventory.controllers {
             try {
                 productRes res = await _inventoryService.CreateProduct(products);
                 return Created("", res);
+            }
+            catch (ValueOutOfRangeException voore) {
+                return StatusCode(StatusCodes.Status400BadRequest, voore.Message);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
                 return StatusCode(StatusCodes.Status500InternalServerError, e.Message);

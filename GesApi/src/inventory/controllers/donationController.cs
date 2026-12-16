@@ -1,3 +1,4 @@
+using gesApi.src.shared.utils.exceptions;
 using GesApi.src.inventory.dtos.donation;
 using GesApi.src.inventory.services.servicesInterface;
 using Microsoft.AspNetCore.Mvc;
@@ -17,6 +18,9 @@ namespace GesApi.src.inventory.controllers {
             try {
                 DonationRes res = await _donationService.CreateDonation(donation);
                 return Created("", res);
+            }
+            catch (ValueOutOfRangeException voore) {
+                return StatusCode(StatusCodes.Status400BadRequest, voore.Message);
             }
             catch (KeyNotFoundException knfe) {
                 return StatusCode(StatusCodes.Status404NotFound, knfe.Message);
