@@ -26,9 +26,9 @@ namespace GesApi.src.inventory.services {
                 categories: product.Categories,
                 unitType: product.UnitType,
                 unitExibe: product.UnitExibe,
-                conversionFactor: product.ConversionFactor,
+                conversionFactor: product.ConversionFactor ?? 0f,
                 quantity: 0, // sempre começa zerado, só pode ser adicionado com 'donation'
-                saleValue: product.SaleValue,
+                saleValue: product.SaleValue ?? 0f,
                 createDate: DateTime.UtcNow
             );
             await _inventoryData.CreateProduct(p);

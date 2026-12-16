@@ -4,8 +4,8 @@ namespace gesApi.src.inventory.dtos.product {
         public string[] Categories { get; set; }
         public string UnitType { get; set; }
         public string UnitExibe { get; set; }
-        public float ConversionFactor { get; set; }
-        public float SaleValue { get; set; }
+        public float? ConversionFactor { get; set; }
+        public float? SaleValue { get; set; }
 
         public productReq() { }
 
