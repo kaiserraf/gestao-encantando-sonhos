@@ -1,9 +1,30 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import {LucideCircleUserRound, LucideHome, LucideLogOut, LucidePlus, LucideTicket, LucideUsersRound} from '@lucide/angular'
+import {
+  LucideCircleUserRound,
+  LucidePackagePlus,
+  LucideLogOut,
+  LucidePlus,
+  LucideTicket,
+  LucideUsersRound,
+  LucidePackage,
+  LucideHandHeart,
+  LucideShoppingCartPlus
+} from '@lucide/angular'
 
 @Component({
-  imports: [RouterLink, LucideCircleUserRound, LucideLogOut, LucideTicket, LucideUsersRound, LucidePlus, LucideHome],
+  imports: [
+    RouterLink,
+    LucideCircleUserRound,
+    LucideLogOut,
+    LucideTicket,
+    LucideUsersRound,
+    LucidePlus,
+    LucidePackagePlus,
+    LucidePackage,
+    LucideHandHeart,
+    LucideShoppingCartPlus
+],
   selector: 'app-sidebar',
   styleUrl: './sidebar.css',
   templateUrl: './sidebar.html',

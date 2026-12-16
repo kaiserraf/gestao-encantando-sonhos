@@ -1,0 +1,92 @@
+<form class="donation-create" (submit)="onSubmit($event)" novalidate>
+    <div class="title">
+        <h1>NOVA DOAÇÃO</h1>
+    </div>
+
+    <h2 class="create-subtitle">Informações da Doação</h2>
+
+    <div class="donation-forms">
+        <div class="field-group">
+            <label for="donation-product">Produto</label>
+            <select
+                id="donation-product"
+                [value]="productId() ?? ''"
+                [disabled]="isLoading() || (products().length === 0 && !loadError())"
+                (change)="onProductChange($event)"
+            >
+                <option value="">
+                    @if (isLoading()) {
+                        Carregando produtos...
+                    } @else if (products().length === 0) {
+                        Nenhum produto disponível
+                    } @else {
+                        Selecione um produto
+                    }
+                </option>
+                @for (product of products(); track product.id) {
+                    <option [value]="product.id">{{ product.name }}</option>
+                }
+            </select>
+            @if (loadError()) {
+                <small class="field-error">{{ loadError() }}</small>
+            }
+        </div>
+
+        <div class="donation-row">
+            <div class="field-group">
+                <label for="donation-quantity">Quantidade</label>
+                <input
+                    id="donation-quantity"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="0"
+                    [value]="quantityInput()"
+                    (input)="onQuantityInput($event)"
+                />
+            </div>
+
+            <div class="field-group">
+                <div class="label-with-tooltip">
+                    <label for="buy-value">Valor de Compra</label>
+                    <span
+                        class="tooltip-trigger"
+                        tabindex="0"
+                        aria-describedby="buy-value-tooltip"
+                    >
+                        <svg lucideCircleQuestionMark class="lucide-icon"></svg>
+                        <span id="buy-value-tooltip" class="tooltip-box" role="tooltip">
+                            Para doações: deixe em branco
+                        </span>
+                    </span>
+                </div>
+                <input
+                    id="buy-value"
+                    type="text"
+                    inputmode="numeric"
+                    [placeholder]="buyValuePlaceholder"
+                    [value]="formattedBuyValue()"
+                    (input)="onBuyValueInput($event)"
+                />
+            </div>
+        </div>
+
+        <div class="field-group">
+            <app-name-input label="Origem" [(value)]="origin"></app-name-input>
+        </div>
+    </div>
+
+    @if (errorMessage()) {
+        <p class="form-error" role="alert">{{ errorMessage() }}</p>
+    }
+    @if (successMessage()) {
+        <p class="form-success" role="status">{{ successMessage() }}</p>
+    }
+
+    <div class="submit-button">
+        <app-buttons
+            type="submit"
+            [label]="isSubmitting() ? 'Enviando...' : 'Criar Doação'"
+            [disabled]="isSubmitting()"
+        ></app-buttons>
+    </div>
+</form>

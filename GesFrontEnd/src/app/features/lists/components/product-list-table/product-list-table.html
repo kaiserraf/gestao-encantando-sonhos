@@ -1,0 +1,62 @@
+<div class="product-list-table list-table">
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Tipo Unidade</th>
+                <th>Quantidade</th>
+                <th>Valor de Venda</th>
+                <th>Info</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (isLoading()) {
+                <tr>
+                    <td colspan="5" class="table-state">Carregando produtos...</td>
+                </tr>
+            } @else if (loadError()) {
+                <tr>
+                    <td colspan="5" class="table-state table-error">{{ loadError() }}</td>
+                </tr>
+            } @else {
+                @for (product of visibleProducts(); track product.id) {
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.unitType }}</td>
+                        <td>{{ product.quantity }}</td>
+                        <td>{{ formatPrice(product.saleValue) }}</td>
+                        <td>
+                            <svg lucideInfo class="lucide-icon"></svg>
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="5" class="table-state">Nenhum produto encontrado.</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    @if (!isLoading() && !loadError() && totalPages() > 1) {
+        <div class="table-pagination">
+            <button
+                type="button"
+                class="pagination-button"
+                (click)="previousPage()"
+                [disabled]="currentPage() === 1"
+            >
+                <
+            </button>
+            <span class="pagination-info">Página {{ currentPage() }} de {{ totalPages() }}</span>
+            <button
+                type="button"
+                class="pagination-button"
+                (click)="nextPage()"
+                [disabled]="currentPage() === totalPages()"
+            >
+                >
+            </button>
+        </div>
+    }
+</div>

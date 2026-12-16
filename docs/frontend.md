@@ -23,20 +23,24 @@ src/app/
 │   ├── config/                 # URL base da API
 │   ├── interceptors/           # authInterceptor (Bearer token via localStorage)
 │   ├── layout/sidebar/         # Componente de navegação lateral (Sidebar)
-│   └── services/               # Serviços HTTP (Buyers, Employees, Meals, Tickets)
+│   └── services/               # Serviços HTTP (Buyers, Categories, Donations, Employees, Meals, Products, Tickets)
 ├── features/
 │   ├── home/pages/home/        # Página inicial
-│   ├── generate/               # Fluxo de cadastro de comprador e geração de ingressos
+│   ├── generate/               # Fluxo de cadastro de comprador, geração de ingressos, produtos e doações
 │   │   ├── pages/new-ticket-buyer/
-│   │   └── components/         # create, buyer-forms, ticket-forms, ticket-table
-│   └── lists/                  # Listagens de compradores e ingressos
+│   │   ├── pages/new-product/
+│   │   ├── pages/new-donation/
+│   │   └── components/         # create, buyer-forms, donation-create, product-create, ticket-forms, ticket-table
+│   └── lists/                  # Listagens de compradores, ingressos, produtos e doações
 │       ├── pages/list-buyers/
+│       ├── pages/list-donations/
+│       ├── pages/list-products/
 │       ├── pages/list-ticket/
-│       └── components/         # buyer-list-table, ticket-list-table, ticket-status
+│       └── components/         # list-table.css (estilo compartilhado), buyer-list-table, donation-list-table, product-list-table, ticket-list-table, ticket-status
 └── share/
     ├── components/             # buttons, buyer-dropdown, name-input, phone-input
     ├── models/                 # Interfaces TypeScript e barrel index.ts
-    └── utils/                  # Utilitários compartilhados (currency.utils, phone.utils)
+    └── utils/                  # Utilitários compartilhados (conversion-factor.utils, currency.utils, phone.utils)
 ```
 
 ---
@@ -49,6 +53,8 @@ Todas as rotas utilizam carregamento sob demanda (`loadComponent`):
 |---|---|---|
 | `/` | `Home` | Página inicial com `Sidebar` |
 | `/newSale` | `NewTicketBuyer` | Cadastro de comprador e geração de ingressos |
+| `/newProduct` | `NewProduct` | Página de cadastro de novo produto |
+| `/newDonation` | `NewDonation` | Página de cadastro de nova doação |
 | `/buyers` | `ListBuyers` | Listagem de compradores |
 | `/tickets` | `ListTicket` | Listagem de ingressos |
 
@@ -65,8 +71,11 @@ Todas as rotas utilizam carregamento sob demanda (`loadComponent`):
 | Serviço | Endpoint Base | Métodos |
 |---|---|---|
 | `BuyerService` (`buyer.service.ts`) | `/Buyers` | `postBuyers(buyer)`, `postBuyersBatch(buyers)`, `getBuyers()`, `getBuyersById(id)` |
+| `CategoryService` (`category.service.ts`) | `/Categories` | `getCategories()` |
+| `DonationService` (`donation.service.ts`) | `/Donation` | `createDonation(donation)` |
 | `EmployeeService` | `/Employees` | `getEmployees()` |
 | `MealService` | `/Meals` | `getMeals()`, `getMealById(id)` |
+| `ProductService` (`product.service.ts`) | `/inventory` | `getProducts()`, `createProduct(product)` |
 | `TicketService` | `/Tickets` | `createTicket(ticket)`, `createTicketsBatch(tickets)`, `getTickets()`, `clearedTicket(id)` |
 
 ---
@@ -91,19 +100,33 @@ Exportados via `share/models/index.ts`:
 - **`TicketStatusType` / `TicketListItem`** (`ticket.model.ts`):
   - `TicketStatusType`: `'Pago' | 'Usado' | 'Cancelado' | 'Reservado'`.
   - `TicketListItem`: `id: number`, `buyerName: string`, `mealName: string`, `buyDate: string`, `status: TicketStatusType`, `clearedDate: string | null`.
+- **`Category`** (`category.model.ts`):
+  - `id: number`, `name: string`.
+- **`ProductDisplayUnit` / `CreateProductDto` / `ProductResponse`** (`product.model.ts`):
+  - `ProductDisplayUnit`: `'kg' | 'g' | 'ml' | 'L' | 'UN'`.
+  - `CreateProductDto`: `name: string`, `categories: string[]`, `unitType: string`, `unitExibe: ProductDisplayUnit`, `conversionFactor: number`, `saleValue: number`.
+  - `ProductResponse`: `id: number`, `name: string`, `unitType: string`, `quantity: number`, `saleValue: number`.
+- **`CreateDonationDto` / `DonationResponse`** (`donation.model.ts`):
+  - `CreateDonationDto`: `productId: number`, `quantityAdded: number`, `buyValue: number`, `origin: string`.
+  - `DonationResponse`: `id: number`, `productId: number`, `quantityAdded: number`, `donationDate: string`.
 
 ---
 
 ## 6. Features e Componentes
 
-### 6.1 `generate` (`/newSale`)
+### 6.1 `generate` (`/newSale`, `/newProduct`, `/newDonation`)
 - **`NewTicketBuyer`**: página que reúne `Sidebar` e `Create`.
+- **`NewProduct`**: página de cadastro de produto com `Sidebar` e `ProductCreate`.
+- **`ProductCreate`**: formulário de cadastro de produto (`name`, `selectedCategories` carregadas via `CategoryService` com chips removíveis, `unitType`, `unitExibe`, `conversionFactor` no formato `000000,0` e `saleValue` em `BRL`) com envio para `ProductService.createProduct()`.
+- **`NewDonation`**: página de cadastro de doação com `Sidebar` e `DonationCreate`.
+- **`DonationCreate`**: formulário de cadastro de doação (`productId` carregado via `ProductService.getProducts()`, `quantityAdded` inteiro, `buyValue` opcional em `BRL` com tooltip explicativo e `origin`) com envio para `DonationService.createDonation()`.
 - **`Create`**: orquestra o formulário de comprador (`buyerName`, `buyerPhone`, `employeeId`), checkbox opcional para cadastrar dependentes (`createDependentsCheckBox`, `dependentNames`), checkbox opcional para gerar ingressos (`createTicketCheckBox`) e envio para `BuyerService` (`postBuyers` e `postBuyersBatch` com `leadBuyerId` herdando telefone e funcionário do comprador pai) + `TicketService` (`createTicketsBatch`).
 - **`BuyerForms`**: agrupa `NameInput`, `PhoneInput`, `BuyerDropdown` e o cadastro opcional de dependentes (checkbox `Cadastrar Dependentes`, campos dinâmicos de nome, botão `Novo Dependente` e remoção de dependentes extras) usando `model()` para two-way binding com `Create`.
 - **`TicketForms`**: carrega as refeições via `MealService.getMeals()`, inicializa os itens de `Ticket` e calcula o total em centavos (`totalCents`, `totalValue`, `formattedTotal` em `pt-BR`/`BRL`).
 - **`TicketTable`**: exibe a tabela de ingressos com incremento/decremento imutável de `quantity` por `mealId` e placeholder `R$XX,XX` quando não há preço.
 
-### 6.2 `lists` (`/buyers`, `/tickets`)
+### 6.2 `lists` (`/buyers`, `/tickets`, `/products`, `/donations`)
+- **`list-table.css`**: folha de estilo única compartilhada via `styleUrl: '../list-table.css'` por todas as tabelas de listagem (`BuyerListTable`, `DonationListTable`, `ProductListTable` e `TicketListTable`), definindo cabeçalho com fundo azul (`#edf6ff`), itens com fundo branco (`#ffffff`) e paginação padronizada.
 - **`ListBuyers`**: página de compradores com `Sidebar` e `BuyerListTable`.
 - **`BuyerListTable`**: exibe a listagem de compradores carregada de `BuyerService` e `EmployeeService` (nome, telefone, vendedor e comprador líder), com estados de carregamento, vazio e erro.
 - **`ListTicket`**: página de ingressos com `Sidebar` e `TicketListTable`.

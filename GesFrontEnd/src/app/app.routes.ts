@@ -14,6 +14,20 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'newProduct',
+        loadComponent: () =>
+            import('./features/generate/pages/new-product/new-product').then(
+                (m) => m.NewProduct
+            ),
+    },
+    {
+        path: 'newDonation',
+        loadComponent: () =>
+            import('./features/generate/pages/new-donation/new-donation').then(
+                (m) => m.NewDonation
+            ),
+    },
+    {
         path: 'buyers',
         loadComponent: () =>
             import('./features/lists/pages/list-buyers/list-buyers').then(
@@ -25,6 +39,20 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./features/lists/pages/list-ticket/list-ticket').then(
                 (m) => m.ListTicket
+            ),
+    },
+    {
+        path: 'products',
+        loadComponent: () =>
+            import('./features/lists/pages/list-products/list-products').then(
+                (m) => m.ListProducts
+            ),
+    },
+    {
+        path: 'donations',
+        loadComponent: () =>
+            import('./features/lists/pages/list-donations/list-donations').then(
+                (m) => m.ListDonations
             ),
     }
 ];

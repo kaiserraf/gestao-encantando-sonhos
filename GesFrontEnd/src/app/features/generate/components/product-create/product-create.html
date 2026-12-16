@@ -1,0 +1,128 @@
+<form class="product-create" (submit)="onSubmit($event)" novalidate>
+    <div class="title">
+        <h1>CADASTRAR NOVO PRODUTO</h1>
+    </div>
+
+    <h2 class="create-subtitle">Informações do Produto</h2>
+
+    <div class="product-forms">
+        <div class="field-group">
+            <app-name-input [(value)]="name"></app-name-input>
+        </div>
+
+        <div class="field-group">
+            <label for="product-categories">Categorias</label>
+            <select
+                id="product-categories"
+                [disabled]="isLoading() || (availableCategories().length === 0 && !loadError())"
+                (change)="onCategorySelect($event)"
+            >
+                <option value="">
+                    @if (isLoading()) {
+                        Carregando categorias...
+                    } @else if (availableCategories().length === 0 && categories().length > 0) {
+                        Todas as categorias selecionadas
+                    } @else if (categories().length === 0) {
+                        Nenhuma categoria disponível
+                    } @else {
+                        Selecione uma categoria
+                    }
+                </option>
+                @for (category of availableCategories(); track category.id) {
+                    <option [value]="category.name">{{ category.name }}</option>
+                }
+            </select>
+            @if (loadError()) {
+                <small class="field-error">{{ loadError() }}</small>
+            }
+
+            @if (selectedCategories().length > 0) {
+                <div class="selected-categories" aria-label="Categorias selecionadas">
+                    @for (category of selectedCategories(); track category) {
+                        <span class="category-chip">
+                            <span>{{ category }}</span>
+                            <button
+                                type="button"
+                                class="remove-category-btn"
+                                (click)="removeCategory(category)"
+                                [attr.aria-label]="'Remover categoria ' + category"
+                                title="Remover categoria"
+                            >
+                                <svg lucideX class="lucide-icon"></svg>
+                            </button>
+                        </span>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="unit-row">
+            <div class="field-group">
+                <label for="unit-type">Tipo de Unidade</label>
+                <select
+                    id="unit-type"
+                    [value]="unitType()"
+                    (change)="onUnitTypeChange($event)"
+                >
+                    <option value="">Selecione</option>
+                    @for (option of unitTypeOptions; track option) {
+                        <option [value]="option">{{ option }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label for="unit-exibe">Exibição</label>
+                <select
+                    id="unit-exibe"
+                    [value]="unitExibe()"
+                    (change)="onUnitExibeChange($event)"
+                >
+                    <option value="">Selecione</option>
+                    @for (option of displayUnitOptions; track option) {
+                        <option [value]="option">{{ option }}</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label for="conversion-factor">Fator de Conversão (g)</label>
+            <input
+                id="conversion-factor"
+                type="text"
+                inputmode="numeric"
+                [placeholder]="conversionFactorPlaceholder"
+                [value]="formattedConversionFactor()"
+                (input)="onConversionFactorInput($event)"
+            />
+        </div>
+
+        <div class="field-group sale-value-field">
+            <label for="sale-value">Valor de Venda</label>
+            <input
+                id="sale-value"
+                type="text"
+                inputmode="numeric"
+                [placeholder]="saleValuePlaceholder"
+                [value]="formattedSaleValue()"
+                (input)="onSaleValueInput($event)"
+            />
+        </div>
+    </div>
+
+    @if (errorMessage()) {
+        <p class="form-error" role="alert">{{ errorMessage() }}</p>
+    }
+    @if (successMessage()) {
+        <p class="form-success" role="status">{{ successMessage() }}</p>
+    }
+
+    <div class="submit-button">
+        <app-buttons
+            type="submit"
+            [label]="isSubmitting() ? 'Enviando...' : 'Criar Produto'"
+            [disabled]="isSubmitting()"
+        ></app-buttons>
+    </div>
+</form>

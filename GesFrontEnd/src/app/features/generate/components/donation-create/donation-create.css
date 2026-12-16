@@ -1,0 +1,209 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Fira Sans', sans-serif;
+}
+
+.donation-create {
+  width: 100%;
+  max-width: 720px;
+  background-color: #edf6ff;
+  border-radius: 20px;
+  padding: 36px 52px 44px;
+  box-sizing: border-box;
+  color: #0e4288;
+  box-shadow: 0 4px 24px rgba(14, 66, 136, 0.08);
+}
+
+.title h1 {
+  margin: 0 0 28px 0;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #0e4288;
+  text-transform: uppercase;
+}
+
+.create-subtitle {
+  margin: 0 0 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dee7f3;
+  font-size: 17px;
+  font-weight: 400;
+  color: #0e4288;
+}
+
+.donation-forms {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.donation-forms > .field-group,
+.donation-row {
+  max-width: 440px;
+  width: 100%;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: #0e4288;
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background-color: transparent;
+  border: 1px solid #c1cbd5;
+  border-radius: 8px;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 15px;
+  color: #0e4288;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-group select {
+  padding-right: 34px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+}
+
+.field-group input::placeholder {
+  color: #a0aebd;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: #0e4288;
+  box-shadow: 0 0 0 2px rgba(14, 66, 136, 0.12);
+}
+
+.field-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field-error {
+  color: #991b1b;
+  font-size: 12px;
+}
+
+.donation-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.label-with-tooltip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tooltip-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0e4288;
+  cursor: help;
+  user-select: none;
+  transform: translateY(-4px);
+}
+
+.tooltip-trigger .lucide-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.tooltip-box {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: #0e4288;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+
+.tooltip-trigger:hover .tooltip-box,
+.tooltip-trigger:focus-visible .tooltip-box {
+  opacity: 1;
+}
+
+.form-error,
+.form-success {
+  margin: 18px 0 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.form-success {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.submit-button {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #dee7f3;
+  display: flex;
+  justify-content: center;
+  --btn-padding: 12px 34px;
+  --btn-radius: 10px;
+  --btn-font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .donation-create {
+    padding: 28px 20px 32px;
+  }
+
+  .title h1 {
+    font-size: 28px;
+  }
+
+  .donation-row {
+    grid-template-columns: 1fr;
+  }
+}
