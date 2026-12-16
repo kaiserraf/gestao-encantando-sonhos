@@ -8,15 +8,17 @@ namespace GesApi.src.inventory.dtos.donation {
         public long Id { get; set; }
         public long ProductId { get; set; }
         public int QuantityAdded { get; set; }
-        public DateTime DonationDate { get; set; }
+        public float BuyValue { get; set; }
+        public string Origin { get; set; }
 
         public DonationRes() { }
 
-        public DonationRes(long id, long productId, int quantityAdded, DateTime donationDate) {
+        public DonationRes(long id, long productId, int quantityAdded, float buyValue, string origin) {
             Id = id;
             ProductId = productId;
             QuantityAdded = quantityAdded;
-            DonationDate = donationDate;
+            BuyValue = buyValue;
+            Origin = origin;
         }
     }
 }

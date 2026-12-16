@@ -52,7 +52,8 @@ namespace GesApi.src.inventory.services {
                 id: donation.Id,
                 productId: donation.ProductId,
                 quantityAdded: donation.QuantityAdded,
-                donationDate: donation.DonationDate
+                buyValue: donation.BuyValue,
+                origin: donation.Origin
             );
         }
     }
