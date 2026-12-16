@@ -36,8 +36,14 @@ namespace GesApi.Migrations
                     b.Property<DateTime>("DonationDate")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Origin")
+                        .HasColumnType("text");
+
                     b.Property<long>("ProductId")
                         .HasColumnType("bigint");
+
+                    b.Property<int>("QuantityAdded")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -159,6 +165,9 @@ namespace GesApi.Migrations
 
                     b.Property<float>("ConversionFactor")
                         .HasColumnType("real");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
                         .HasColumnType("text");
