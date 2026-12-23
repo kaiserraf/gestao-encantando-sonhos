@@ -12,7 +12,7 @@ namespace GesApi.src.inventory.services {
             _inventoryData = inventoryData;
         }
 
-        public async Task<productRes> CreateProduct(productReq product) {
+        public async Task<ProductRes> CreateProduct(ProductReq product) {
             // saleValue só não pode negativo, ele não precisa ter valor
             if (product.SaleValue < 0) {
                 throw new ValueOutOfRangeException("VALOR DE VENDA NÃO PODE SER NEGATIVO");
@@ -39,24 +39,24 @@ namespace GesApi.src.inventory.services {
             return await _inventoryData.DeleteProductById(id);
         }
 
-        public async Task<List<productRes>> ReadAllProducts() {
+        public async Task<List<ProductRes>> ReadAllProducts() {
             List<Products> data = await _inventoryData.ReadAllProducts();
             return data.Select(TransformToResponse).ToList();
         }
 
-        public async Task<productRes> ReadProductById(long id) {
+        public async Task<ProductRes> ReadProductById(long id) {
             Products data = await _inventoryData.ReadProductById(id);
             if (data is null) throw new KeyNotFoundException("PRODUTO NÃO ENCONTRADO");
             return TransformToResponse(data);
         }
 
-        public async Task<productRes> UpdateProductById(long id, ProductFilter product) {
+        public async Task<ProductRes> UpdateProductById(long id, ProductFilter product) {
             Products data = await _inventoryData.UpdateProductById(id, product);
             return TransformToResponse(data); 
         }
 
-        public static productRes TransformToResponse(Products product) {
-            return new productRes(
+        public static ProductRes TransformToResponse(Products product) {
+            return new ProductRes(
                 id: product.Id,
                 name: product.Name,
                 unitType: product.UnitType,

@@ -9,16 +9,16 @@ using Microsoft.EntityFrameworkCore;
 namespace gesApi.src.inventory.controllers {
     [ApiController]
     [Route("[controller]")]
-    public class inventoryController : ControllerBase {
+    public class InventoryController : ControllerBase {
         private readonly IInventoryService _inventoryService;
-        public inventoryController(IInventoryService inventoryService) {
+        public InventoryController(IInventoryService inventoryService) {
             _inventoryService = inventoryService;
         }
 
         [HttpPost("")]
-        public async Task<IActionResult> CreateNewProduct([FromBody] productReq products) {
+        public async Task<IActionResult> CreateNewProduct([FromBody] ProductReq products) {
             try {
-                productRes res = await _inventoryService.CreateProduct(products);
+                ProductRes res = await _inventoryService.CreateProduct(products);
                 return Created("", res);
             }
             catch (ValueOutOfRangeException voore) {
@@ -32,7 +32,7 @@ namespace gesApi.src.inventory.controllers {
         [HttpGet("")]
         public async Task<IActionResult> ReadAllProducts() {
             try {
-                List<productRes> res = await _inventoryService.ReadAllProducts();
+                List<ProductRes> res = await _inventoryService.ReadAllProducts();
                 return Ok(res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
@@ -43,7 +43,7 @@ namespace gesApi.src.inventory.controllers {
         [HttpGet("{id:long}")]
         public async Task<IActionResult> ReadProductById([FromRoute] long id) {
             try {
-                productRes res = await _inventoryService.ReadProductById(id);
+                ProductRes res = await _inventoryService.ReadProductById(id);
                 return Ok(res);
             }
             catch (KeyNotFoundException knfe) {
@@ -57,7 +57,7 @@ namespace gesApi.src.inventory.controllers {
         [HttpPost("{id:long}")]
         public async Task<IActionResult> UpdateProductById([FromBody] ProductFilter product, [FromRoute] long id) {
             try {
-                productRes res = await _inventoryService.UpdateProductById(id, product);
+                ProductRes res = await _inventoryService.UpdateProductById(id, product);
                 return Ok(res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {

@@ -33,7 +33,7 @@ export class Sidebar {
   private router = inject(Router);
 
   goToPage(){
-    this.router.navigate(['/newSale']);
+    this.router.navigate(['/newTicketSale']);
   }
 
   logoImage: string = "sidebar-img/logo3.png";

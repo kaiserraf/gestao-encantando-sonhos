@@ -1,14 +1,14 @@
 namespace GesApi.src.inventory.dtos.product {
-    public class productRes {
+    public class ProductRes {
         public long Id { get; set; }
         public string Name { get; set; }
         public string UnitType { get; set; }
         public int Quantity { get; set; }
         public float SaleValue { get; set; }
 
-        public productRes() { }
+        public ProductRes() { }
 
-        public productRes(long id, string name, string unitType, int quantity, float saleValue) {
+        public ProductRes(long id, string name, string unitType, int quantity, float saleValue) {
             Id = id;
             Name = name;
             UnitType = unitType;

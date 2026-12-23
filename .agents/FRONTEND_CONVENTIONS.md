@@ -169,7 +169,8 @@ export class MealService {
   ```ts
   { path: 'buyers', loadComponent: () => import('./features/lists/pages/list-buyers/list-buyers').then((m) => m.ListBuyers) }
   ```
-- Rotas atuais: `''`, `newSale`, `buyers`, `tickets`.
+- Rotas atuais: `''`, `newTicketSale`, `buyers`, `tickets`.
+- Rotas de nova venda MUST seguir o padrão `new[Objeto]Sale` (ex.: `newTicketSale`, `newProductSale`) — NEVER usar um nome genérico como `newSale`.
 - Rota nova: adicionar em `app.routes.ts`, no menu da `Sidebar` e em `docs/frontend.md`.
 
 ## 10. Formatação de dados

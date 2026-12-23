@@ -52,7 +52,7 @@ Todas as rotas utilizam carregamento sob demanda (`loadComponent`):
 | Caminho | Página | Descrição |
 |---|---|---|
 | `/` | `Home` | Página inicial com `Sidebar` |
-| `/newSale` | `NewTicketBuyer` | Cadastro de comprador e geração de ingressos |
+| `/newTicketSale` | `NewTicketBuyer` | Cadastro de comprador e geração de ingressos |
 | `/newProduct` | `NewProduct` | Página de cadastro de novo produto |
 | `/newDonation` | `NewDonation` | Página de cadastro de nova doação |
 | `/buyers` | `ListBuyers` | Listagem de compradores |
@@ -114,7 +114,7 @@ Exportados via `share/models/index.ts`:
 
 ## 6. Features e Componentes
 
-### 6.1 `generate` (`/newSale`, `/newProduct`, `/newDonation`)
+### 6.1 `generate` (`/newTicketSale`, `/newProduct`, `/newDonation`)
 - **`NewTicketBuyer`**: página que reúne `Sidebar` e `Create`.
 - **`NewProduct`**: página de cadastro de produto com `Sidebar` e `ProductCreate`.
 - **`ProductCreate`**: formulário de cadastro de produto (`name`, `selectedCategories` carregadas via `CategoryService` com chips removíveis, `unitType`, `unitExibe`, `conversionFactor` no formato `000000,0` e `saleValue` em `BRL`) com envio para `ProductService.createProduct()`.

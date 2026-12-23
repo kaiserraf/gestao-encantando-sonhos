@@ -7,7 +7,7 @@ export const routes: Routes = [
             import('./features/home/pages/home/home').then((m) => m.Home),
     },
     {
-        path: 'newSale',
+        path: 'newTicketSale',
         loadComponent: () =>
             import('./features/generate/pages/new-ticket-buyer/new-ticket-buyer').then(
                 (m) => m.NewTicketBuyer
