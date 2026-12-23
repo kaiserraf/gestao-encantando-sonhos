@@ -48,9 +48,8 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<IDonationService, DonationService>();
 
-// utils
+// autenticação de usuário
 builder.Services.AddScoped<IAuthenticateUser, AuthenticateUser>();
-builder.Services.AddScoped<ICryptData, CryptData>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options => {
     options.TokenValidationParameters = new TokenValidationParameters {
         ValidateIssuer = true,
@@ -64,6 +63,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
         )
     };
 });
+
+// criptografia de dados
+builder.Services.AddScoped<ICryptData, CryptData>();
+
 
 builder.Services.AddCors(options => {
     options.AddPolicy("AllowAngular", p => 

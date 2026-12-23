@@ -52,6 +52,105 @@ namespace GesApi.Migrations
                     b.ToTable("Donations");
                 });
 
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.OrderTicket", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<float>("FinalValue")
+                        .HasColumnType("real");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("OrderTicket");
+                });
+
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.ProductSales", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ClientId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("EmployeeId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("OrderTicketId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ProductId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<float>("TotalValue")
+                        .HasColumnType("real");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderTicketId");
+
+                    b.ToTable("ProductSales");
+                });
+
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.Tables", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("OrderTicketId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderTicketId");
+
+                    b.ToTable("Tables");
+                });
+
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.TablesTime", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("BuyerId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("FinalTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("InitialTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("TableId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BuyerId");
+
+                    b.HasIndex("TableId");
+
+                    b.ToTable("TablesTime");
+                });
+
             modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Buyer", b =>
                 {
                     b.Property<long>("Id")
@@ -270,6 +369,47 @@ namespace GesApi.Migrations
                         .IsRequired();
 
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.ProductSales", b =>
+                {
+                    b.HasOne("GesApi.src.shared.data.modelsEFCore.OrderTicket", "OrderTicket")
+                        .WithMany()
+                        .HasForeignKey("OrderTicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OrderTicket");
+                });
+
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.Tables", b =>
+                {
+                    b.HasOne("GesApi.src.shared.data.modelsEFCore.OrderTicket", "OrderTicket")
+                        .WithMany()
+                        .HasForeignKey("OrderTicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OrderTicket");
+                });
+
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.TablesTime", b =>
+                {
+                    b.HasOne("gesApi.src.shared.data.modelsEFCore.Buyer", "Buyer")
+                        .WithMany()
+                        .HasForeignKey("BuyerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GesApi.src.shared.data.modelsEFCore.Tables", "Tables")
+                        .WithMany()
+                        .HasForeignKey("TableId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Buyer");
+
+                    b.Navigation("Tables");
                 });
 
             modelBuilder.Entity("gesApi.src.shared.data.modelsEFCore.Buyer", b =>

@@ -15,5 +15,9 @@ namespace gesApi.src.shared.config {
         public DbSet<Products> Products { get; set; }
         public DbSet<Categories> Categories { get; set; }
         public DbSet<Donation> Donations { get; set; }
+        public DbSet<OrderTicket> OrderTicket { get; set; }
+        public DbSet<ProductSales> ProductSales { get; set; }
+        public DbSet<Tables> Tables { get; set; }
+        public DbSet<TablesTime> TablesTime { get; set; }
     }
 }
