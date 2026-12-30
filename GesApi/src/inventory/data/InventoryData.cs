@@ -26,11 +26,14 @@ namespace GesApi.src.inventory.data {
         }
 
         public async Task<List<Products>> ReadAllProducts() {
-            return await _context.Products.ToListAsync();
+            return await _context.Products
+                .AsNoTracking()
+                .ToListAsync();
         }
 
         public async Task<Products> ReadProductById(long id) {
             return await _context.Products
+                .AsNoTracking()
                 .Where(p => p.Id == id)
                 .FirstOrDefaultAsync();
         }

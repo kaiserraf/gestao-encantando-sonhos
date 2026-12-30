@@ -15,7 +15,9 @@ namespace GesApi.src.inventory.data {
         }
 
         public async Task<List<Categories>> ReadAllCategories() {
-            return await _context.Categories.ToListAsync();
+            return await _context.Categories
+                .AsNoTracking()
+                .ToListAsync();
         }
     }
 }

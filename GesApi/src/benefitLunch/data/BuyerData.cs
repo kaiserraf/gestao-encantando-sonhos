@@ -28,7 +28,9 @@ namespace gesApi.src.benefitLunch.data {
         }
 
         public async Task<List<Buyer>> ReadAllBuyers() {
-            return await _context.Buyers.ToListAsync();
+            return await _context.Buyers
+                .AsNoTracking()
+                .ToListAsync();
         }
 
         public async Task<List<Buyer>> ReadBuyersByFilter(BuyerFilter buyer) {
@@ -44,6 +46,7 @@ namespace gesApi.src.benefitLunch.data {
 
         public async Task<Buyer> ReadBuyerById(long id) {
             return await _context.Buyers
+                .AsNoTracking()
                 .Where(b => b.Id == id)
                 .FirstOrDefaultAsync();
         }

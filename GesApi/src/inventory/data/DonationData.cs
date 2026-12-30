@@ -33,11 +33,15 @@ namespace GesApi.src.inventory.data {
         }
 
         public async Task<List<Donation>> ReadAllDonations() {
-            return await _context.Donations.ToListAsync();
+            return await _context.Donations
+                .AsNoTracking()
+                .ToListAsync();
         }
 
         public async Task<Donation> ReadDonationById(long id) {
-            return await _context.Donations.FindAsync(id);
+            return await _context.Donations
+                .AsNoTracking()
+                .FirstOrDefaultAsync(d => d.Id == id);
         }
     }
 }

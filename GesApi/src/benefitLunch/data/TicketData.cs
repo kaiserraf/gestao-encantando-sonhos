@@ -49,6 +49,7 @@ namespace gesApi.src.benefitLunch.data {
 
         public async Task<Ticket> ReadTicketById(long id) {
             return await _context.Tickets
+                .AsNoTracking()
                 .Where(t => t.Id == id)
                 .FirstOrDefaultAsync();
         }

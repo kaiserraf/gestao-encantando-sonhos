@@ -20,13 +20,16 @@ namespace gesApi.src.shared.data {
         }
 
         public async Task<Employee> Login(string cpf) {
-            return await _context.Employees.FirstOrDefaultAsync(e => e.Cpf == cpf);
+            return await _context.Employees
+                .AsNoTracking()
+                .FirstOrDefaultAsync(e => e.Cpf == cpf);
         }
 
         public async Task<RefreshTokens> FindRefreshTokenAndEmployee(string token) {
-            return await _context.RefreshTokens.
-                    Include(y => y.Employee)
-                    .FirstOrDefaultAsync(x => x.Token == token);
+            return await _context.RefreshTokens
+                .AsNoTracking()
+                .Include(y => y.Employee)
+                .FirstOrDefaultAsync(x => x.Token == token);
         }
 
         public async Task<bool> CreateRefreshToken(RefreshTokens refreshTokens) {
