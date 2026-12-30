@@ -63,7 +63,12 @@ namespace GesApi.Migrations
                     b.Property<float>("FinalValue")
                         .HasColumnType("real");
 
+                    b.Property<long>("TableId")
+                        .HasColumnType("bigint");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("TableId");
 
                     b.ToTable("OrderTicket");
                 });
@@ -109,15 +114,13 @@ namespace GesApi.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<long>("OrderTicketId")
-                        .HasColumnType("bigint");
+                    b.Property<int>("Places")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("OrderTicketId");
 
                     b.ToTable("Tables");
                 });
@@ -371,18 +374,18 @@ namespace GesApi.Migrations
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.ProductSales", b =>
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.OrderTicket", b =>
                 {
-                    b.HasOne("GesApi.src.shared.data.modelsEFCore.OrderTicket", "OrderTicket")
+                    b.HasOne("GesApi.src.shared.data.modelsEFCore.Tables", "Tables")
                         .WithMany()
-                        .HasForeignKey("OrderTicketId")
+                        .HasForeignKey("TableId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("OrderTicket");
+                    b.Navigation("Tables");
                 });
 
-            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.Tables", b =>
+            modelBuilder.Entity("GesApi.src.shared.data.modelsEFCore.ProductSales", b =>
                 {
                     b.HasOne("GesApi.src.shared.data.modelsEFCore.OrderTicket", "OrderTicket")
                         .WithMany()
