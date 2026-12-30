@@ -6,16 +6,17 @@
                 <th>Telefone</th>
                 <th>Vendedor</th>
                 <th>Comprador Líder</th>
+                <th>Info</th>
             </tr>
         </thead>
         <tbody>
             @if (isLoading()) {
                 <tr>
-                    <td colspan="4" class="table-state">Carregando compradores...</td>
+                    <td colspan="5" class="table-state">Carregando compradores...</td>
                 </tr>
             } @else if (loadError()) {
                 <tr>
-                    <td colspan="4" class="table-state table-error">{{ loadError() }}</td>
+                    <td colspan="5" class="table-state table-error">{{ loadError() }}</td>
                 </tr>
             } @else {
                 @for (buyer of visibleBuyers(); track buyer.id) {
@@ -24,10 +25,16 @@
                         <td>{{ buyer.phone }}</td>
                         <td>{{ buyer.employeeName }}</td>
                         <td>{{ buyer.leadBuyerName ?? '-' }}</td>
+                        <td>
+                            <app-buttons
+                                label="Ingressos"
+                                (click)="openTicketsModal(buyer)"
+                            ></app-buttons>
+                        </td>
                     </tr>
                 } @empty {
                     <tr>
-                        <td colspan="4" class="table-state">Nenhum comprador encontrado.</td>
+                        <td colspan="5" class="table-state">Nenhum comprador encontrado.</td>
                     </tr>
                 }
             }
@@ -42,7 +49,7 @@
                 (click)="previousPage()"
                 [disabled]="currentPage() === 1"
             >
-                Anterior
+                <
             </button>
             <span class="pagination-info">Página {{ currentPage() }} de {{ totalPages() }}</span>
             <button
@@ -51,8 +58,15 @@
                 (click)="nextPage()"
                 [disabled]="currentPage() === totalPages()"
             >
-                Próxima
+                >
             </button>
         </div>
+    }
+
+    @if (selectedBuyer(); as buyer) {
+        <app-ticket-list-modal
+            [buyer]="buyer"
+            (closed)="closeTicketsModal()"
+        ></app-ticket-list-modal>
     }
 </div>

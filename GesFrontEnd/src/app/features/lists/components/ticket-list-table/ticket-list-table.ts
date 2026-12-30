@@ -1,9 +1,7 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { catchError, forkJoin, of } from 'rxjs';
-import { BuyerService } from '../../../../core/services/buyer.service';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { catchError, finalize, forkJoin, of } from 'rxjs';
 import { MealService } from '../../../../core/services/meal.service';
 import { TicketService } from '../../../../core/services/ticket.service';
-import { BuyerResponse } from '../../../../share/models/buyer.model';
 import { Meal } from '../../../../share/models/meal.model';
 import { TicketListItem, TicketResponse } from '../../../../share/models/ticket.model';
 import { TicketStatus } from '../ticket-status/ticket-status';
@@ -24,18 +22,21 @@ const DATE_FORMATTER = new Intl.DateTimeFormat('pt-BR', {
 })
 export class TicketListTable implements OnInit {
   private readonly ticketService = inject(TicketService);
-  private readonly buyerService = inject(BuyerService);
   private readonly mealService = inject(MealService);
+
+  buyerId = input.required<number>();
 
   tickets = signal<TicketListItem[]>([]);
   currentPage = signal<number>(1);
   isLoading = signal<boolean>(false);
   loadError = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
+  isClearingAll = signal<boolean>(false);
+  clearingTicketIds = signal<number[]>([]);
 
-  totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.tickets().length / MAX_ITEMS_PER_PAGE))
-  );
+  hasPendingTickets = computed(() => this.tickets().some((ticket) => ticket.status !== 'Usado'));
+
+  totalPages = computed(() => Math.max(1, Math.ceil(this.tickets().length / MAX_ITEMS_PER_PAGE)));
 
   visibleTickets = computed(() => {
     const startIndex = (this.currentPage() - 1) * MAX_ITEMS_PER_PAGE;
@@ -46,48 +47,133 @@ export class TicketListTable implements OnInit {
     this.loadTickets();
   }
 
-  clearedTicket(ticket: TicketListItem): void{
+  /** Indica se a baixa individual deste ingresso está em andamento. */
+  isClearingTicket(ticketId: number): boolean {
+    return this.clearingTicketIds().includes(ticketId);
+  }
+
+  /** Realiza a baixa de um ingresso individualmente. */
+  clearedTicket(ticket: TicketListItem): void {
+    if (this.isClearingAll() || this.isClearingTicket(ticket.id)) {
+      return;
+    }
+
     this.errorMessage.set(null);
 
-    if(ticket.clearedDate != null || ticket.status === 'Usado'){
+    if (ticket.clearedDate != null || ticket.status === 'Usado') {
       this.errorMessage.set('O ticket já foi dado baixa!');
       return;
     }
 
-    this.ticketService.clearedTicket(ticket.id).subscribe({
-      next: () => {
-        const clearedDate = new Date().toISOString();
-        this.tickets.update((items) =>
-          items.map((item) =>
-            item.id === ticket.id
-              ? { ...item, status: 'Usado', clearedDate }
-              : item
-          )
-        );
-      },
-      error: () => {
-        this.errorMessage.set('Não foi possível dar baixa no ticket.');
-      },
-    });
+    this.clearingTicketIds.update((ids) => [...ids, ticket.id]);
+
+    this.ticketService
+      .clearedTicket(ticket.id)
+      .pipe(
+        finalize(() =>
+          this.clearingTicketIds.update((ids) => ids.filter((id) => id !== ticket.id)),
+        ),
+      )
+      .subscribe({
+        next: (updatedTicket) => {
+          this.tickets.update((items) =>
+            items.map((item) =>
+              item.id === ticket.id
+                ? {
+                    ...item,
+                    status: updatedTicket.cleared ? 'Usado' : 'Pago',
+                    clearedDate: updatedTicket.clearedDate ?? null,
+                  }
+                : item,
+            ),
+          );
+        },
+        error: (err) => {
+          this.errorMessage.set(
+            this.extractErrorMessage(err, 'Não foi possível dar baixa no ticket.'),
+          );
+        },
+      });
   }
 
-  /** Carrega os ingressos e resolve nomes de compradores e refeições. */
+  /** Realiza a baixa em todos os ingressos pendentes do comprador selecionado. */
+  clearAllTickets(): void {
+    if (this.isClearingAll() || this.isLoading()) {
+      return;
+    }
+
+    this.errorMessage.set(null);
+
+    const pendingTickets = this.tickets().filter(
+      (ticket) => ticket.clearedDate == null && ticket.status !== 'Usado',
+    );
+
+    if (pendingTickets.length === 0) {
+      return;
+    }
+
+    this.isClearingAll.set(true);
+
+    this.ticketService
+      .clearedTicketsByBuyer(this.buyerId())
+      .pipe(finalize(() => this.isClearingAll.set(false)))
+      .subscribe({
+        next: (updatedTickets) => {
+          const updatedMap = new Map<number, TicketResponse>(
+            updatedTickets.map((item) => [item.id, item]),
+          );
+
+          if (updatedMap.size > 0) {
+            this.tickets.update((items) =>
+              items.map((item) => {
+                const updated = updatedMap.get(item.id);
+                return updated
+                  ? {
+                      ...item,
+                      status: updated.cleared ? 'Usado' : 'Pago',
+                      clearedDate: updated.clearedDate ?? null,
+                    }
+                  : item;
+              }),
+            );
+          }
+        },
+        error: (err) => {
+          this.errorMessage.set(
+            this.extractErrorMessage(err, 'Não foi possível dar baixa em todos os ingressos.'),
+          );
+        },
+      });
+  }
+
+  /** Extrai a mensagem de erro HTTP retornada pela API, com fallback em pt-BR. */
+  private extractErrorMessage(err: unknown, fallback: string): string {
+    const httpError = err as { error?: unknown; message?: string } | null;
+    if (typeof httpError?.error === 'string' && httpError.error.trim().length > 0) {
+      return httpError.error;
+    }
+    const errorObj = httpError?.error as { message?: string } | null;
+    if (typeof errorObj?.message === 'string' && errorObj.message.trim().length > 0) {
+      return errorObj.message;
+    }
+    return fallback;
+  }
+
+  /** Carrega os ingressos do comprador e resolve nomes das refeições. */
   loadTickets(): void {
     this.isLoading.set(true);
     this.loadError.set(null);
+    this.errorMessage.set(null);
 
     forkJoin({
-      tickets: this.ticketService.getTickets(),
-      buyers: this.buyerService.getBuyers().pipe(catchError(() => of([] as BuyerResponse[]))),
+      tickets: this.ticketService.getTicketsByBuyerId(this.buyerId()),
       meals: this.mealService.getMeals().pipe(catchError(() => of([] as Meal[]))),
     }).subscribe({
-      next: ({ tickets, buyers, meals }) => {
-        const buyerMap = new Map<number, string>(buyers.map((buyer) => [buyer.id, buyer.name]));
+      next: ({ tickets, meals }) => {
         const mealMap = new Map<number, string>(meals.map((meal) => [meal.id, meal.mealName]));
 
         const mappedTickets: TicketListItem[] = tickets.map((ticket: TicketResponse) => ({
           id: ticket.id,
-          buyerName: buyerMap.get(ticket.buyerId) ?? `#${ticket.buyerId}`,
           mealName: mealMap.get(ticket.mealId) ?? `#${ticket.mealId}`,
           buyDate: ticket.buyDate,
           status: ticket.cleared ? 'Usado' : 'Pago',

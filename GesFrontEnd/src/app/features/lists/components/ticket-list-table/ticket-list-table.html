@@ -1,11 +1,10 @@
 <div class="ticket-list-table list-table">
     @if (errorMessage()) {
-        <p class="table-state table-error">{{ errorMessage() }}</p>
+        <p class="table-state table-error" role="alert">{{ errorMessage() }}</p>
     }
     <table>
         <thead>
             <tr>
-                <th>Usuário</th>
                 <th>Tipo Marmita</th>
                 <th>Data Compra</th>
                 <th>Status</th>
@@ -16,16 +15,15 @@
         <tbody>
             @if (isLoading()) {
                 <tr>
-                    <td colspan="6" class="table-state">Carregando ingressos...</td>
+                    <td colspan="5" class="table-state">Carregando ingressos...</td>
                 </tr>
             } @else if (loadError()) {
                 <tr>
-                    <td colspan="6" class="table-state table-error">{{ loadError() }}</td>
+                    <td colspan="5" class="table-state table-error">{{ loadError() }}</td>
                 </tr>
             } @else {
                 @for (ticket of visibleTickets(); track ticket.id) {
                     <tr>
-                        <td>{{ ticket.buyerName }}</td>
                         <td>{{ ticket.mealName }}</td>
                         <td>{{ formatDate(ticket.buyDate) }}</td>
                         <td>
@@ -36,13 +34,17 @@
                             <app-buttons
                                 label="Baixa"
                                 (click)="clearedTicket(ticket)"
-                                [disabled]="ticket.status === 'Usado'"
+                                [disabled]="
+                                    ticket.status === 'Usado' ||
+                                    isClearingAll() ||
+                                    isClearingTicket(ticket.id)
+                                "
                             ></app-buttons>
                         </td>
                     </tr>
                 } @empty {
                     <tr>
-                        <td colspan="6" class="table-state">Nenhum ingresso encontrado.</td>
+                        <td colspan="5" class="table-state">Nenhum ingresso encontrado.</td>
                     </tr>
                 }
             }

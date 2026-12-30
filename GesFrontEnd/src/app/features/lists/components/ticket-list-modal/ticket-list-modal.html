@@ -1,0 +1,38 @@
+<div
+    class="ticket-list-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ticket-list-modal-title"
+    (click)="onBackdropClick($event)"
+>
+    <div class="modal-container">
+        <div class="modal-header">
+            <div class="modal-title-group">
+                <h2 id="ticket-list-modal-title">Ingressos</h2>
+                <p class="modal-buyer-name">{{ buyer().name }}</p>
+            </div>
+
+            <div class="modal-header-actions">
+                <app-buttons
+                    class="clear-all-button"
+                    label="Baixa em todos os ingressos"
+                    (click)="clearAllTickets()"
+                    [disabled]="isClearAllDisabled()"
+                ></app-buttons>
+
+                <button
+                    type="button"
+                    class="modal-close-button"
+                    aria-label="Fechar modal"
+                    (click)="close()"
+                >
+                    <svg lucideX class="lucide-icon"></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="modal-body">
+            <app-ticket-list-table [buyerId]="buyer().id"></app-ticket-list-table>
+        </div>
+    </div>
+</div>

@@ -2,14 +2,16 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { catchError, forkJoin, of } from 'rxjs';
 import { BuyerService } from '../../../../core/services/buyer.service';
 import { EmployeeService } from '../../../../core/services/employee.service';
+import { Buttons } from '../../../../share/components/buttons/buttons';
 import { BuyerListItem, BuyerResponse } from '../../../../share/models/buyer.model';
 import { Employee } from '../../../../share/models/employee.model';
 import { formatPhone } from '../../../../share/utils/phone.utils';
+import { TicketListModal } from '../ticket-list-modal/ticket-list-modal';
 
 const MAX_ITEMS_PER_PAGE = 20;
 
 @Component({
-  imports: [],
+  imports: [Buttons, TicketListModal],
   selector: 'app-buyer-list-table',
   styleUrl: '../list-table.css',
   templateUrl: './buyer-list-table.html',
@@ -19,13 +21,12 @@ export class BuyerListTable implements OnInit {
   private readonly employeeService = inject(EmployeeService);
 
   buyers = signal<BuyerListItem[]>([]);
+  selectedBuyer = signal<BuyerListItem | null>(null);
   currentPage = signal<number>(1);
   isLoading = signal<boolean>(false);
   loadError = signal<string | null>(null);
 
-  totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.buyers().length / MAX_ITEMS_PER_PAGE))
-  );
+  totalPages = computed(() => Math.max(1, Math.ceil(this.buyers().length / MAX_ITEMS_PER_PAGE)));
 
   visibleBuyers = computed(() => {
     const startIndex = (this.currentPage() - 1) * MAX_ITEMS_PER_PAGE;
@@ -43,17 +44,13 @@ export class BuyerListTable implements OnInit {
 
     forkJoin({
       buyers: this.buyerService.getBuyers(),
-      employees: this.employeeService
-        .getEmployees()
-        .pipe(catchError(() => of([] as Employee[]))),
+      employees: this.employeeService.getEmployees().pipe(catchError(() => of([] as Employee[]))),
     }).subscribe({
       next: ({ buyers, employees }) => {
         const employeeMap = new Map<number, string>(
-          employees.map((employee) => [employee.id, employee.name])
+          employees.map((employee) => [employee.id, employee.name]),
         );
-        const buyerMap = new Map<number, string>(
-          buyers.map((buyer) => [buyer.id, buyer.name])
-        );
+        const buyerMap = new Map<number, string>(buyers.map((buyer) => [buyer.id, buyer.name]));
 
         const mappedBuyers: BuyerListItem[] = buyers.map((buyer: BuyerResponse) => ({
           id: buyer.id,
@@ -89,5 +86,15 @@ export class BuyerListTable implements OnInit {
     if (this.currentPage() > 1) {
       this.currentPage.update((page) => page - 1);
     }
+  }
+
+  /** Abre a modal com os ingressos do comprador selecionado. */
+  openTicketsModal(buyer: BuyerListItem): void {
+    this.selectedBuyer.set(buyer);
+  }
+
+  /** Fecha a modal de ingressos do comprador. */
+  closeTicketsModal(): void {
+    this.selectedBuyer.set(null);
   }
 }

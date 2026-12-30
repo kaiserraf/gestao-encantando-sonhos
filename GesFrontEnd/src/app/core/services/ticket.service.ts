@@ -14,14 +14,24 @@ export class TicketService {
   }
 
   createTicketsBatch(tickets: CreateTicketDto[]): Observable<TicketResponse[]> {
-    return this.http.post<TicketResponse[]>(`${this.baseUrl}/batch`, tickets);
+    return this.http.post<TicketResponse[]>(`${this.baseUrl}/create/batch`, tickets);
   }
 
   getTickets(): Observable<TicketResponse[]> {
     return this.http.get<TicketResponse[]>(this.baseUrl);
   }
 
-  clearedTicket(id: number): Observable<boolean> {
-    return this.http.post<boolean>(`${this.baseUrl}/${id}`, null);
+  getTicketsByBuyerId(buyerId: number): Observable<TicketResponse[]> {
+    return this.http.get<TicketResponse[]>(`${this.baseUrl}/Filter`, {
+      params: { buyerId },
+    });
+  }
+
+  clearedTicket(id: number): Observable<TicketResponse> {
+    return this.http.post<TicketResponse>(`${this.baseUrl}/${id}`, null);
+  }
+
+  clearedTicketsByBuyer(buyerId: number): Observable<TicketResponse[]> {
+    return this.http.post<TicketResponse[]>(`${this.baseUrl}/cleared/batch/${buyerId}`, null);
   }
 }

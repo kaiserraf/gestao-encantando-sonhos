@@ -35,8 +35,7 @@ src/app/
 │       ├── pages/list-buyers/
 │       ├── pages/list-donations/
 │       ├── pages/list-products/
-│       ├── pages/list-ticket/
-│       └── components/         # list-table.css (estilo compartilhado), buyer-list-table, donation-list-table, product-list-table, ticket-list-table, ticket-status
+│       └── components/         # list-table.css (estilo compartilhado), buyer-list-table, donation-list-table, product-list-table, ticket-list-modal, ticket-list-table, ticket-status
 └── share/
     ├── components/             # buttons, buyer-dropdown, name-input, phone-input
     ├── models/                 # Interfaces TypeScript e barrel index.ts
@@ -56,7 +55,6 @@ Todas as rotas utilizam carregamento sob demanda (`loadComponent`):
 | `/newProduct` | `NewProduct` | Página de cadastro de novo produto |
 | `/newDonation` | `NewDonation` | Página de cadastro de nova doação |
 | `/buyers` | `ListBuyers` | Listagem de compradores |
-| `/tickets` | `ListTicket` | Listagem de ingressos |
 
 ---
 
@@ -76,7 +74,7 @@ Todas as rotas utilizam carregamento sob demanda (`loadComponent`):
 | `EmployeeService` | `/Employees` | `getEmployees()` |
 | `MealService` | `/Meals` | `getMeals()`, `getMealById(id)` |
 | `ProductService` (`product.service.ts`) | `/inventory` | `getProducts()`, `createProduct(product)` |
-| `TicketService` | `/Tickets` | `createTicket(ticket)`, `createTicketsBatch(tickets)`, `getTickets()`, `clearedTicket(id)` |
+| `TicketService` | `/Tickets` | `createTicket(ticket)`, `createTicketsBatch(tickets)`, `getTickets()`, `getTicketsByBuyerId(buyerId)`, `clearedTicket(id)`, `clearedTicketsByBuyer(buyerId)` |
 
 ---
 
@@ -99,7 +97,7 @@ Exportados via `share/models/index.ts`:
   - `id: number`, `buyDate: string`, `cleared: boolean`, `clearedDate?: string | null`, `mealId: number`, `buyerId: number`.
 - **`TicketStatusType` / `TicketListItem`** (`ticket.model.ts`):
   - `TicketStatusType`: `'Pago' | 'Usado' | 'Cancelado' | 'Reservado'`.
-  - `TicketListItem`: `id: number`, `buyerName: string`, `mealName: string`, `buyDate: string`, `status: TicketStatusType`, `clearedDate: string | null`.
+  - `TicketListItem`: `id: number`, `mealName: string`, `buyDate: string`, `status: TicketStatusType`, `clearedDate: string | null`.
 - **`Category`** (`category.model.ts`):
   - `id: number`, `name: string`.
 - **`ProductDisplayUnit` / `CreateProductDto` / `ProductResponse`** (`product.model.ts`):
@@ -125,12 +123,12 @@ Exportados via `share/models/index.ts`:
 - **`TicketForms`**: carrega as refeições via `MealService.getMeals()`, inicializa os itens de `Ticket` e calcula o total em centavos (`totalCents`, `totalValue`, `formattedTotal` em `pt-BR`/`BRL`).
 - **`TicketTable`**: exibe a tabela de ingressos com incremento/decremento imutável de `quantity` por `mealId` e placeholder `R$XX,XX` quando não há preço.
 
-### 6.2 `lists` (`/buyers`, `/tickets`, `/products`, `/donations`)
+### 6.2 `lists` (`/buyers`, `/products`, `/donations`)
 - **`list-table.css`**: folha de estilo única compartilhada via `styleUrl: '../list-table.css'` por todas as tabelas de listagem (`BuyerListTable`, `DonationListTable`, `ProductListTable` e `TicketListTable`), definindo cabeçalho com fundo azul (`#edf6ff`), itens com fundo branco (`#ffffff`) e paginação padronizada.
 - **`ListBuyers`**: página de compradores com `Sidebar` e `BuyerListTable`.
-- **`BuyerListTable`**: exibe a listagem de compradores carregada de `BuyerService` e `EmployeeService` (nome, telefone, vendedor e comprador líder), com estados de carregamento, vazio e erro.
-- **`ListTicket`**: página de ingressos com `Sidebar` e `TicketListTable`.
-- **`TicketListTable`**: exibe a listagem de ingressos carregada de `TicketService`, `BuyerService` e `MealService` (usuário, tipo marmita, data da compra, status, data da baixa e opções), com estados de carregamento, vazio e erro.
+- **`BuyerListTable`**: exibe a listagem de compradores carregada de `BuyerService` e `EmployeeService` (nome, telefone, vendedor, comprador líder e coluna `Info` com botão `Ingressos`), com abertura da modal `TicketListModal` e estados de carregamento, vazio e erro.
+- **`TicketListModal`**: modal exibida sobre a listagem de compradores com o título, nome do comprador, botão `Baixa em todos os ingressos` no topo e a tabela `TicketListTable` filtrada para o comprador selecionado.
+- **`TicketListTable`**: exibe a listagem de ingressos do comprador selecionado carregada de `TicketService.getTicketsByBuyerId()` e `MealService` (tipo marmita, data da compra, status, data da baixa e opções), com suporte a baixa individual e em lote, além de estados de carregamento, vazio e erro.
 - **`TicketStatus`**: badge visual para os status (`Pago`, `Usado`, `Cancelado`, `Reservado`) e cores associadas (`status-green`, `status-gray`, `status-red`, `status-yellow`).
 
 ### 6.3 Componentes Compartilhados (`share/components/` e `core/layout/`)

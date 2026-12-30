@@ -28,7 +28,6 @@ export type TicketStatusType = 'Pago' | 'Usado' | 'Cancelado' | 'Reservado';
 
 export interface TicketListItem {
   id: number;
-  buyerName: string;
   mealName: string;
   buyDate: string;
   status: TicketStatusType;

@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  font-family: 'Fira Sans', sans-serif;
+}
+
+.ticket-list-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: rgba(14, 66, 136, 0.35);
+  box-sizing: border-box;
+}
+
+.modal-container {
+  width: 100%;
+  max-width: 1080px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #dee7f3;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(14, 66, 136, 0.08);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background-color: #edf6ff;
+  border-bottom: 1px solid #dee7f3;
+}
+
+.modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.modal-title-group h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #0e4288;
+}
+
+.modal-buyer-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.clear-all-button {
+  --btn-padding: 10px 20px;
+  --btn-font-size: 14px;
+  --btn-radius: 10px;
+}
+
+.modal-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: #ffffff;
+  color: #0e4288;
+  border: 1px solid #dee7f3;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.modal-close-button:hover {
+  background-color: #0a3269;
+  color: #ffffff;
+}
+
+.modal-close-button .lucide-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.modal-body {
+  padding: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (max-width: 640px) {
+  .ticket-list-modal {
+    padding: 12px;
+  }
+
+  .modal-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .modal-header-actions {
+    justify-content: space-between;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+}
