@@ -9,7 +9,8 @@ namespace gesApi.src.benefitLunch.data.dataInterface {
         public Task<List<Ticket>> ReadAllTickets();
         public Task<Ticket> ReadTicketById(long id);
         public Task<List<Ticket>> ReadTicketsByFilter(TicketFilters ticket);
-        public Task<Boolean> ClearedTicketById(long id, bool cleared, DateTime clearedDate);
+        public Task<Ticket> ClearedTicketById(long id, bool cleared, DateTime clearedDate);
         public Task<Boolean> DeleteTicketById(long id);
+        public Task<List<Ticket>> ClearedTicketsByBuyer(long id, bool cleared, DateTime clearedDate);
     }
 }

@@ -1,5 +1,4 @@
-namespace gesApi.src.shared.utils.exceptions
-{
+namespace gesApi.src.shared.utils.exceptions {
     public class IncorrectException : Exception {
         public IncorrectException() { }
 

@@ -5,6 +5,8 @@ using gesApi.src.benefitLunch.services.servicesInterface;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Runtime.InteropServices;
+using gesApi.src.shared.utils.exceptions;
 
 namespace gesApi.src.benefitLunch.controllers {
     [ApiController]
@@ -27,7 +29,7 @@ namespace gesApi.src.benefitLunch.controllers {
             }
         }
 
-        [HttpPost("batch")]
+        [HttpPost("create/batch")]
         public async Task<IActionResult> CreateNewTicketsBatch([FromBody] List<TicketReq> tickets) {
             if (tickets is null || tickets.Count == 0) {
                 return StatusCode(
@@ -80,12 +82,29 @@ namespace gesApi.src.benefitLunch.controllers {
                 return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
             }
         }
-        
+
         [HttpPost("{id:long}")]
         public async Task<IActionResult> ClearedTicketById([FromRoute] long id) {
             try {
-                Boolean res = await _ticketService.ClearedTicketById(id);
+                TicketRes res = await _ticketService.ClearedTicketById(id);
                 return Ok(res);
+            }
+            catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
+                return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+            }
+            catch (KeyNotFoundException knfe) {
+                return StatusCode(StatusCodes.Status404NotFound, knfe.Message);
+            }
+            catch (ClearedException ce) {
+                return StatusCode(StatusCodes.Status400BadRequest, ce.Message);
+            }
+        }
+
+        [HttpDelete("{id:long}")]
+        public async Task<IActionResult> DeleteTicket([FromRoute] long id) {
+            try {
+                bool res = await _ticketService.DeleteTicket(id);
+                return Ok("DELETED");
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
                 return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
@@ -95,11 +114,11 @@ namespace gesApi.src.benefitLunch.controllers {
             }
         }
 
-        [HttpDelete("{id:long}")]
-        public async Task<IActionResult> DeleteTicket([FromRoute] long id) {
+        [HttpPost("cleared/batch/{id:long}")]
+        public async Task<IActionResult> ClearedTicketsByBuyer([FromRoute] long id) {
             try {
-                bool res = await _ticketService.DeleteTicket(id);
-                return Ok("DELETED");
+                List<TicketRes> res = await _ticketService.ClearedTicketsByBuyer(id);
+                return Ok(res);
             }
             catch (Exception e) when (e is DbUpdateException or OperationCanceledException) {
                 return StatusCode(StatusCodes.Status500InternalServerError, e.Message);

@@ -1,10 +1,9 @@
 using gesApi.src.shared.config;
 using gesApi.src.shared.data.modelsEFCore;
-using gesApi.src.shared.dtos.user;
 using gesApi.src.benefitLunch.dtos.ticket;
-using gesApi.src.shared.data.dataInterface;
 using gesApi.src.benefitLunch.data.dataInterface;
 using Microsoft.EntityFrameworkCore;
+using gesApi.src.shared.utils.exceptions;
 
 namespace gesApi.src.benefitLunch.data {
     public class TicketData : ITicketsData {
@@ -66,16 +65,32 @@ namespace gesApi.src.benefitLunch.data {
             return await query.OrderByDescending(t => t.BuyDate).ToListAsync();
         }
 
-        public async Task<Boolean> ClearedTicketById(long id, bool cleared, DateTime clearedDate) {
+        public async Task<Ticket> ClearedTicketById(long id, bool cleared, DateTime clearedDate) {
             Ticket ticket = await _context.Tickets.FindAsync(id);
             if(ticket is null) throw new KeyNotFoundException();
+            if(ticket.Cleared == true) throw new ClearedException("ESSE INGRESSO JÁ FOI DADO BAIXA");
 
             ticket.Cleared = cleared;
             ticket.ClearedDate = clearedDate;
 
             await _context.SaveChangesAsync();
 
-            return true;
+            return ticket;
+        }
+
+        // essa função foge da convenção de transaçẽos explicitas e ta tudo bem!
+        public async Task<List<Ticket>> ClearedTicketsByBuyer(long id, bool cleared, DateTime clearedDate) {
+            List<Ticket> tickets = await _context.Tickets
+                .Where(t => t.BuyerId == id && t.Cleared == false).ToListAsync();
+
+            foreach(Ticket ticket in tickets) {
+                ticket.Cleared = cleared;
+                ticket.ClearedDate = clearedDate;
+            }
+
+            await _context.SaveChangesAsync();
+            
+            return tickets;
         }
     }
 }

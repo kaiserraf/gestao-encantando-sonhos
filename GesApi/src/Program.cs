@@ -11,7 +11,7 @@ using gesApi.src.shared.data;
 using gesApi.src.benefitLunch.data;
 using gesApi.src.benefitLunch.data.dataInterface;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
- using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using GesApi.src.inventory.data.dataInterface;
 using GesApi.src.inventory.data;

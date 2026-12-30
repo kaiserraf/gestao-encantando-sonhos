@@ -13,9 +13,10 @@ namespace gesApi.src.benefitLunch.services {
             _ticketData = ticketData;
         }
 
-        public async Task<Boolean> ClearedTicketById(long id) {
+        public async Task<TicketRes> ClearedTicketById(long id) {
             DateTime clearedDate = DateTime.UtcNow;
-            return await _ticketData.ClearedTicketById(id, true, clearedDate);
+            Ticket data = await _ticketData.ClearedTicketById(id, true, clearedDate);
+            return TransformToResponse(data);
         }
 
         public async Task<TicketRes> CreateTicket(TicketReq ticket) {
@@ -69,6 +70,12 @@ namespace gesApi.src.benefitLunch.services {
             return data.Select(TransformToResponse).ToList();
         }
 
+        public async Task<List<TicketRes>> ClearedTicketsByBuyer(long id) {
+            DateTime clearedDate = DateTime.UtcNow;
+            List<Ticket> data = await _ticketData.ClearedTicketsByBuyer(id, true, clearedDate);
+            return data.Select(TransformToResponse).ToList();
+        }
+
         public static TicketRes TransformToResponse(Ticket ticket) {
             return new TicketRes(
                 ticket.Id,
@@ -79,6 +86,5 @@ namespace gesApi.src.benefitLunch.services {
                 ticket.BuyerId
             );
         }
-
     }
 }

@@ -8,7 +8,8 @@ namespace gesApi.src.benefitLunch.services.servicesInterface {
         public Task<List<TicketRes>> ReadAllTickets();
         public Task<TicketRes> ReadTicketById(long id);
         public Task<List<TicketRes>> ReadTicketsByFilter(TicketFilters ticket);
-        public Task<Boolean> ClearedTicketById(long id);
+        public Task<TicketRes> ClearedTicketById(long id);
         public Task<Boolean> DeleteTicket(long id);
+        public Task<List<TicketRes>> ClearedTicketsByBuyer(long id);
     }
 }
