@@ -15,5 +15,6 @@ export interface BuyerListItem {
   name: string;
   phone: string;
   employeeName: string;
+  leadBuyerId: number | null;
   leadBuyerName: string | null;
 }

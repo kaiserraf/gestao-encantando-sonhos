@@ -7,8 +7,8 @@
             <tr>
                 <th>Tipo Marmita</th>
                 <th>Data Compra</th>
-                <th>Status</th>
                 <th>Data Baixa</th>
+                <th>Status</th>
                 <th>Opções</th>
             </tr>
         </thead>
@@ -26,10 +26,10 @@
                     <tr>
                         <td>{{ ticket.mealName }}</td>
                         <td>{{ formatDate(ticket.buyDate) }}</td>
+                        <td>{{ formatDate(ticket.clearedDate) }}</td>
                         <td>
                             <app-ticket-status [status]="ticket.status"></app-ticket-status>
                         </td>
-                        <td>{{ formatDate(ticket.clearedDate) }}</td>
                         <td>
                             <app-buttons
                                 label="Baixa"

@@ -57,6 +57,7 @@ export class BuyerListTable implements OnInit {
           name: buyer.name,
           phone: formatPhone(buyer.phone),
           employeeName: employeeMap.get(buyer.employeeId) ?? `#${buyer.employeeId}`,
+          leadBuyerId: buyer.leadBuyerId ?? null,
           leadBuyerName:
             buyer.leadBuyerId != null
               ? (buyerMap.get(buyer.leadBuyerId) ?? `#${buyer.leadBuyerId}`)

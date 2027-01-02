@@ -17,6 +17,8 @@ export class TicketListModal {
   buyer = input.required<BuyerListItem>();
   closed = output<void>();
 
+  ticketOwnerBuyerId = computed(() => this.buyer().leadBuyerId ?? this.buyer().id);
+
   private readonly ticketTable = viewChild(TicketListTable);
 
   isClearAllDisabled = computed(() => {
