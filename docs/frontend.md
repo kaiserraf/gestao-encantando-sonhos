@@ -84,7 +84,7 @@ Exportados via `share/models/index.ts`:
 
 - **`Buyer` / `BuyerResponse` / `BuyerListItem`** (`buyer.model.ts`):
   - `id?: number` (`number` em `BuyerResponse`), `name: string`, `phone: string`, `employeeId: number`, `leadBuyerId?: number | null`.
-  - `BuyerListItem`: `id: number`, `name: string`, `phone: string`, `employeeName: string`, `leadBuyerName: string | null`.
+  - `BuyerListItem`: `id: number`, `name: string`, `phone: string`, `employeeName: string`, `leadBuyerId: number | null`, `leadBuyerName: string | null`.
 - **`Employee` / `EmployeeOption`** (`employee.model.ts`):
   - `id: number`, `name: string`.
 - **`Meal`** (`meal.model.ts`):
@@ -127,7 +127,7 @@ Exportados via `share/models/index.ts`:
 - **`list-table.css`**: folha de estilo única compartilhada via `styleUrl: '../list-table.css'` por todas as tabelas de listagem (`BuyerListTable`, `DonationListTable`, `ProductListTable` e `TicketListTable`), definindo cabeçalho com fundo azul (`#edf6ff`), itens com fundo branco (`#ffffff`) e paginação padronizada.
 - **`ListBuyers`**: página de compradores com `Sidebar` e `BuyerListTable`.
 - **`BuyerListTable`**: exibe a listagem de compradores carregada de `BuyerService` e `EmployeeService` (nome, telefone, vendedor, comprador líder e coluna `Info` com botão `Ingressos`), com abertura da modal `TicketListModal` e estados de carregamento, vazio e erro.
-- **`TicketListModal`**: modal exibida sobre a listagem de compradores com o título, nome do comprador, botão `Baixa em todos os ingressos` no topo e a tabela `TicketListTable` filtrada para o comprador selecionado.
+- **`TicketListModal`**: modal exibida sobre a listagem de compradores com o título, nome do comprador, botão `Baixa em todos os ingressos` no topo e a tabela `TicketListTable` filtrada pelo comprador pai (`leadBuyerId`) quando existir, ou pelo próprio comprador (`id`).
 - **`TicketListTable`**: exibe a listagem de ingressos do comprador selecionado carregada de `TicketService.getTicketsByBuyerId()` e `MealService` (tipo marmita, data da compra, status, data da baixa e opções), com suporte a baixa individual e em lote, além de estados de carregamento, vazio e erro.
 - **`TicketStatus`**: badge visual para os status (`Pago`, `Usado`, `Cancelado`, `Reservado`) e cores associadas (`status-green`, `status-gray`, `status-red`, `status-yellow`).
 
